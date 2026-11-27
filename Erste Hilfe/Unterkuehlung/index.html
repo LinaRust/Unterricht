@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilf Sascha!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, ermutigend, Du-Form, kurze Sätze für Drittklässler
+   IDEA: ein Rodeltag als Bildergeschichte, jede Station ist ein Bild im Heft
+   PICTURE: Winterhang mit Bus, Sascha im Schnee, oben fest; Wärme-Thermometer als Fortschritt
+   COLOUR and TYPE: Winterblau #12396b, Schnee weiß, Rotkreuz-Rot #e30613, Wärme-Gelb #ffb000; Fredoka + Andika
+   LAYOUT: Szene oben, darunter eine Karte pro Station, große Tipp-Flächen */
+:root{color-scheme:light dark;--bg:light-dark(#eaf3fc,#0a1830);--card:light-dark(#fff,#132a4d);--ink:light-dark(#0f2442,#eef4fb);--soft:light-dark(#5a6d86,#a9bbd2);--blue:#12396b;--red:#e30613;--warm:#ffb000;--ok:light-dark(#1d7a3e,#5fd08a);--line:light-dark(#cddcec,#2a4670)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Andika,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,50px);color:#fff}
+h2{font-size:clamp(26px,4vw,34px)}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .in{max-width:1000px;margin:auto;padding:22px max(4vw,16px) 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero p{margin:4px 0 0;color:#cfe2fa;font-size:18px}
+.therm{display:flex;align-items:center;gap:10px;font-family:Fredoka,Andika,sans-serif;font-size:17px}
+.tbar{width:150px;height:22px;border-radius:11px;background:#0b2648;border:2px solid #fff;overflow:hidden}
+.tfill{height:100%;width:0;background:linear-gradient(90deg,#7cc4ff,var(--warm),#ff6a3d);transition:width .6s}
+.scene{display:block;width:100%;height:auto;max-height:300px}
+main{max-width:1000px;margin:auto;padding:24px max(4vw,16px) 60px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.steps button{font:600 17px Fredoka,Andika,sans-serif;min-width:48px;min-height:48px;border-radius:24px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 14px}
+.steps button[aria-current=true]{background:var(--blue);color:#fff!important;border-color:var(--blue)}
+h2:focus{outline:none}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.card{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,38px);box-shadow:0 6px 0 var(--line)}
+.lead{font-size:20px;margin:12px 0 20px;max-width:65ch}
+.story{font-size:21px;line-height:1.65;max-width:62ch}
+.say{font:600 16px Fredoka,Andika,sans-serif;border:0;background:var(--warm);color:#2a1a00;border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.opt{font:inherit;text-align:left;min-height:64px;padding:14px 18px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s}
+.opt:hover{transform:translateY(-2px)}
+.opt.sel{border-color:var(--blue);background:light-dark(#dcecff,#1d3d6b)}
+.opt.right{border-color:var(--ok);background:light-dark(#e3f6e9,#16402a)}
+.opt.wrong{border-color:var(--red);background:light-dark(#fde6e7,#4a1a22)}
+.opt:disabled{cursor:default;transform:none}
+button:focus-visible,input:focus-visible{outline:4px solid var(--warm);outline-offset:2px}
+.fb{min-height:56px;margin:16px 0 0;font-size:20px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{font:600 19px Fredoka,Andika,sans-serif;min-height:54px;padding:0 26px;border-radius:27px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+:root:not([data-theme=light]) .btn{background:light-dark(var(--blue),#3d7bd1)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{font-family:Fredoka,Andika,sans-serif;font-size:clamp(22px,3.4vw,28px);margin:6px 0 16px}
+.count{color:var(--soft);font-size:16px}
+.alarm{border-left:8px solid var(--red);padding:12px 16px;background:light-dark(#fff1f1,#3b1520);border-radius:12px;margin-bottom:18px}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:start;margin:10px 0}
+.pad button{font:600 26px Fredoka,Andika,sans-serif;height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.screen{font:600 34px Fredoka,Andika,sans-serif;letter-spacing:.1em;min-height:52px;padding:4px 16px;border-radius:12px;background:#0b2648;color:#7cffb0;width:256px;margin-bottom:6px}
+.cert{text-align:center;border:6px double var(--red);border-radius:24px;padding:28px 18px}
+.cert .name{font:600 clamp(30px,6vw,46px) Fredoka,Andika,sans-serif;color:var(--red);margin:10px 0;min-height:1.2em}
+.cert ol{text-align:left;display:inline-block;margin:10px auto;font-size:20px}
+input[type=text]{font:inherit;font-size:20px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,320px)}
+details{margin-top:30px;background:var(--card);border-radius:18px;padding:16px 22px;font-size:17px}
+summary{font:600 19px Fredoka,Andika,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.hide{display:none}
+@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:wob .3s 2}
+@keyframes fall{to{transform:translateY(320px)}}
+.flake{animation:fall linear infinite}
+@media(prefers-reduced-motion:reduce){.flake,.shake{animation:none}.tfill{transition:none}}
+@media(max-width:600px){body{font-size:18px}.pad{grid-template-columns:repeat(3,64px)}.screen{width:212px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div><h1>Hilf Sascha!</h1><p>Erste Hilfe bei Unterkühlung · Klasse 3</p></div>
+    <div class="therm" aria-label="Fortschritt"><span>kalt</span><div class="tbar"><div class="tfill" id="tfill"></div></div><span>warm</span></div>
+  </div>
+  <svg class="scene" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12396b"/><stop offset="1" stop-color="#4f86c6"/></linearGradient>
+      <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e6f8"/></linearGradient>
+      <circle id="f" r="3.5" fill="#fff" opacity=".85"/>
+    </defs>
+    <rect width="1000" height="300" fill="url(#sky)"/>
+    <path d="M0 150 Q180 60 380 130 T760 110 T1000 140 V300 H0Z" fill="#9cc3ea"/>
+    <path d="M0 200 Q260 90 560 190 T1000 170 V300 H0Z" fill="url(#snow)"/>
+    <path d="M0 255 Q500 220 1000 250 V300 H0Z" fill="#fff"/>
+    <g transform="translate(90 70)"><path d="M0 120 L40 20 L80 120Z" fill="#1f5d3a"/><path d="M14 90 L40 30 L66 90Z" fill="#2c7a4d"/><rect x="35" y="120" width="10" height="16" fill="#6b4226"/><path d="M14 90 Q40 80 66 90" stroke="#fff" stroke-width="5" fill="none"/></g>
+    <!-- Bus -->
+    <g transform="translate(700 158)">
+      <ellipse cx="110" cy="78" rx="120" ry="8" fill="#9db8d4" opacity=".6"/>
+      <rect x="0" y="0" width="220" height="72" rx="14" fill="#ffb000"/>
+      <rect x="0" y="48" width="220" height="10" fill="#e08e00"/>
+      <g fill="#cfe9ff"><rect x="18" y="12" width="36" height="28" rx="5"/><rect x="64" y="12" width="36" height="28" rx="5"/><rect x="110" y="12" width="36" height="28" rx="5"/><rect x="160" y="12" width="44" height="40" rx="5"/></g>
+      <circle cx="50" cy="74" r="14" fill="#233"/><circle cx="170" cy="74" r="14" fill="#233"/>
+      <circle cx="50" cy="74" r="5" fill="#bbb"/><circle cx="170" cy="74" r="5" fill="#bbb"/>
+      <path d="M150 -14 q6 -12 12 0 M168 -16 q6 -12 12 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+    </g>
+    <!-- Sascha -->
+    <g transform="translate(470 150)">
+      <ellipse cx="30" cy="92" rx="34" ry="6" fill="#9db8d4" opacity=".7"/>
+      <rect x="12" y="52" width="16" height="38" rx="6" fill="#2a4a8a"/><rect x="32" y="52" width="16" height="38" rx="6" fill="#2a4a8a"/>
+      <g fill="#7cc4ff" opacity=".9"><circle cx="18" cy="70" r="3"/><circle cx="40" cy="78" r="3"/><circle cx="24" cy="84" r="2.5"/></g>
+      <rect x="6" y="18" width="48" height="42" rx="14" fill="#e30613"/>
+      <rect x="-6" y="24" width="14" height="30" rx="7" fill="#e30613" transform="rotate(14 1 24)"/>
+      <rect x="52" y="24" width="14" height="30" rx="7" fill="#e30613" transform="rotate(-14 59 24)"/>
+      <circle cx="-2" cy="56" r="7" fill="#8fb7e0"/><circle cx="62" cy="56" r="7" fill="#8fb7e0"/>
+      <circle cx="30" cy="2" r="20" fill="#f3d2b5"/>
+      <path d="M10 -4 Q30 -30 50 -4Z" fill="#12396b"/><circle cx="30" cy="-22" r="6" fill="#fff"/>
+      <circle cx="23" cy="2" r="2.4" fill="#223"/><circle cx="37" cy="2" r="2.4" fill="#223"/>
+      <path d="M23 13 Q30 9 37 13" stroke="#223" stroke-width="2.2" fill="none"/>
+      <path d="M21 6 q-2 6 0 9" stroke="#5fb0ff" stroke-width="2.5" fill="none"/>
+      <path d="M-14 4 l-6 -3 M-14 12 l-8 0 M74 4 l6 -3 M74 12 l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Schlitten -->
+    <g transform="translate(300 222)"><rect x="0" y="0" width="90" height="12" rx="4" fill="#8a5a33"/><path d="M-6 22 H96 q12 0 8 -10" stroke="#555" stroke-width="5" fill="none"/><rect x="12" y="10" width="6" height="12" fill="#555"/><rect x="70" y="10" width="6" height="12" fill="#555"/></g>
+    <g id="flakes"></g>
+  </svg>
+</header>
+
+<main>
+  <nav class="steps" id="steps" aria-label="Stationen"></nav>
+  <section class="card" id="stage" aria-live="polite"></section>
+
+  <details>
+    <summary>Für Lehrkräfte: Hintergrund und Einsatz</summary>
+    <p>Die Übung folgt dem Fallbeispiel „Sascha beim Rodeln“ aus dem DRK-Arbeitsblatt und dem Ansatz von „Kinder helfen Kindern“ (Jugendrotkreuz): Lernen an einer Bildergeschichte, Helfen im Rahmen der eigenen Möglichkeiten, Trösten und Betreuen als wichtigste Aufgabe der Kinder, Notruf üben, Unfällen vorbeugen.</p>
+    <p><b>Handlungsschritte laut Arbeitsblatt:</b> trösten und beruhigen · Lehrerin Bescheid sagen · ins Warme bringen (Bus) · trockene, warme Sachen anziehen (ggf. Decke) · etwas Warmes trinken lassen (gezuckerter Tee) · nicht allein lassen.</p>
+    <p><b>Stadium 1 (Abwehrstadium):</b> Der Körper versucht, durch Zittern mehr Wärme zu erzeugen; Arme und Beine werden weniger durchblutet. Die Betroffenen sind bei Bewusstsein und erregt, Körperkerntemperatur noch über 34 °C.<br>
+    <b>Stadium 2 (Erschöpfungs- und Lähmungsstadium):</b> langsamere Atmung, Schmerzempfinden und Zittern lassen nach, Muskelstarre, Müdigkeit bis Bewusstlosigkeit, Körperkerntemperatur unter 34 °C. Keine Aufwärmversuche, nicht bewegen, Rettungsdienst. Langsames Aufwärmen ist dann nur im Krankenhaus möglich. In Station 5 wird das für Kinder vereinfacht: Erwachsene holen, Notruf 112, bei Sascha bleiben.</p>
+    <p><b>Ideen danach:</b> die Geschichte als Rollenspiel nachspielen (ein Kind ist Sascha, eins tröstet, eins holt die Lehrerin), einen Notruf im Partnerspiel üben, die Rucksack-Liste vor dem nächsten Wintertag gemeinsam aufschreiben. Am Whiteboard funktioniert die Übung auch für die ganze Klasse.</p>
+  </details>
+</main>
+
+<script>
+{
+const S = [
+  {t:'Geschichte', type:'story'},
+  {t:'Erkennen', type:'multi', q:'Was fällt dir an Sascha auf? Tippe alles an, was passt.',
+   opts:[['Er zittert.',1],['Seine Hände sind ganz kalt.',1],['Seine Hose und Handschuhe sind nass.',1],['Er weint, weil ihm so kalt ist.',1],['Er schwitzt, weil ihm heiß ist.',0],['Er lacht und hat rote, warme Wangen.',0]],
+   ok:'Richtig! Sascha ist unterkühlt: Er zittert, ist nass und friert.'},
+  {t:'Hilf Sascha', type:'seq', scenes:[
+    {q:'Sascha weint und friert. Was machst du zuerst?', o:[['Ich tröste ihn: „Ich bin da, ich helfe dir!“',1,'Super! Trösten und beruhigen hilft Sascha, weniger Angst zu haben.'],['Ich rodle einfach weiter.',0,'Sascha braucht jetzt dich! Geh zu ihm und tröste ihn.'],['Ich sage: „Stell dich nicht so an!“',0,'Das macht Sascha noch trauriger. Trösten ist besser.']]},
+    {q:'Wem sagst du jetzt Bescheid?', o:[['Der Lehrerin.',1,'Genau! Erwachsene können mehr helfen. Hilfe holen ist ganz wichtig.'],['Niemandem.',0,'Allein schaffst du das nicht. Sag einem Erwachsenen Bescheid!'],['Nur meinem besten Freund.',0,'Dein Freund kann mit dir helfen, aber die Lehrerin muss es wissen.']]},
+    {q:'Wohin soll Sascha jetzt?', o:[['In den warmen Bus.',1,'Richtig! Im Warmen kann Sascha sich aufwärmen.'],['Er soll sich in den Schnee setzen.',0,'Im Schnee wird ihm noch kälter. Ab ins Warme!'],['Hinter einen Baum, wo es windig ist.',0,'Wind macht noch kälter. Der Bus ist warm.']]},
+    {q:'Saschas Sachen sind nass. Was hilft ihm?', o:[['Trockene, warme Sachen anziehen und eine Decke umlegen.',1,'Prima! Nasse Kleidung macht kalt, trockene Sachen wärmen.'],['Die nassen Sachen einfach anlassen.',0,'Nasse Kleidung kühlt den Körper weiter aus. Trockene Sachen anziehen!'],['Noch eine Runde Schneeballschlacht.',0,'Das ist jetzt keine gute Idee. Sascha muss warm werden.']]},
+    {q:'Was soll Sascha trinken?', o:[['Warmen Tee mit Zucker.',1,'Lecker und richtig! Warmer, gezuckerter Tee wärmt von innen.'],['Eiskalte Limo.',0,'Kalte Getränke kühlen weiter ab. Lieber etwas Warmes!'],['Gar nichts.',0,'Etwas Warmes zu trinken hilft Sascha. Tee mit Zucker ist gut.']]},
+    {q:'Sascha sitzt warm im Bus. Und jetzt?', o:[['Ich bleibe bei ihm und rede mit ihm.',1,'Toll! Nicht allein lassen ist ganz wichtig.'],['Ich gehe wieder raus und lasse ihn allein.',0,'Bleib bei Sascha! Allein hat er vielleicht wieder Angst.'],['Ich schlafe ein bisschen.',0,'Pass lieber auf Sascha auf und bleib bei ihm.']]}
+  ]},
+  {t:'Trösten', type:'multi', q:'Welche Sätze trösten Sascha? Tippe alle guten Sätze an.',
+   opts:[['„Ich bin bei dir.“',1],['„Die Lehrerin kommt gleich.“',1],['„Gleich wird dir wieder warm.“',1],['„Selbst schuld!“',0],['„Hör auf zu weinen, das nervt.“',0],['„Du schaffst das, ich halte deine Hand.“',1]],
+   ok:'Wunderbar! Mit lieben Worten fühlt Sascha sich nicht allein.'},
+  {t:'Notfall', type:'alarm'},
+  {t:'Vorbeugen', type:'multi', q:'Beim nächsten Rodeltag soll das nicht wieder passieren. Was packt Sascha in seinen Rucksack?',
+   opts:[['Trockene Wechselsachen',1],['Ersatz-Handschuhe',1],['Eine Mütze',1],['Warmer Tee in der Thermoskanne',1],['Badehose',0],['Sandalen',0],['Ein Eis am Stiel',0],['Wasserdichte Schneehose',1]],
+   ok:'Gut gepackt! Mit Wechselsachen und Tee bleibt Sascha warm.'},
+  {t:'Ausweis', type:'cert'}
+];
+const $ = id => document.getElementById(id);
+const stage = $('stage'), stepsEl = $('steps');
+const done = new Set();
+let cur = 0;
+
+const fl = $('flakes');
+fl.innerHTML = Array.from({length:28},(_,i)=>`<use href="#f" x="${(i*37)%1000}" y="${-20-(i*53)%300}" class="flake" style="animation-duration:${6+(i%5)*1.6}s;animation-delay:-${(i*0.9)%8}s" transform="scale(${0.6+(i%4)*0.25})" />`).join('');
+
+function speak(txt){
+  try{ const u = new SpeechSynthesisUtterance(txt); u.lang='de-DE'; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
+}
+function sayBtn(txt){ return `<button class="say" data-say="${txt.replace(/"/g,'&quot;')}">Vorlesen</button>`; }
+
+function progress(){
+  $('tfill').style.width = (done.size/(S.length-1)*100)+'%';
+  stepsEl.innerHTML = S.map((s,i)=>`<button data-go="${i}" aria-current="${i===cur}" class="${done.has(i)?'done':''}">${i+1}. ${s.t}</button>`).join('');
+}
+function nav(canNext){
+  return `<div class="nav"><button class="btn ghost" data-go="${cur-1}" ${cur===0?'disabled':''}>Zurück</button>
+  ${cur<S.length-1?`<button class="btn" id="next" data-go="${cur+1}" ${canNext?'':'disabled'}>Weiter</button>`:''}</div>`;
+}
+function finish(){ done.add(cur); progress(); const n=$('next'); if(n) n.disabled=false; }
+
+function go(i){
+  if(i<0||i>=S.length) return;
+  cur=i; try{speechSynthesis.cancel()}catch(e){}
+  const s=S[i]; progress();
+  ({story,multi,seq,alarm,cert})[s.type](s);
+  stage.querySelector('h2')?.focus?.();
+  window.scrollTo({top: stage.offsetTop-90, behavior:'smooth'});
+}
+
+function story(){
+  const txt='Die ganze Klasse ist mit dem Bus zum Rodeln gefahren. Leider taut der Schnee schon wieder, so dass er sehr nass ist. Sascha hat keinen Schlitten dabei und spielt im Schnee. Zwischendurch steht er oft herum, da die anderen ihn nur selten mitfahren lassen. Saschas Hose und seine Wollhandschuhe sind ganz nass. Er beginnt zu frieren. Seine Hände sind so kalt, dass es weh tut. Er weint, weil ihm so kalt ist.';
+  stage.innerHTML=`<h2 tabindex="-1">Ein Tag im Schnee</h2>
+  <p class="story">${txt}</p>${sayBtn(txt)}
+  <p class="lead"><b>Sascha braucht Hilfe!</b> Du bist ein Ersthelfer-Kind. Löse die Stationen und hilf Sascha, wieder warm zu werden.</p>${nav(true)}`;
+  finish();
+}
+
+function multi(s){
+  stage.innerHTML=`<h2 tabindex="-1">${s.t}</h2><p class="q">${s.q}</p>${sayBtn(s.q)}
+  <div class="grid" style="margin-top:14px">${s.opts.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="false">${o[0]}</button>`).join('')}</div>
+  <div class="nav" style="justify-content:flex-start"><button class="btn" id="check">Prüfen</button></div>
+  <p class="fb" id="fb"></p>${nav(done.has(cur))}`;
+  const opts=[...stage.querySelectorAll('.opt')];
+  opts.forEach(b=>b.onclick=()=>{ b.classList.toggle('sel'); b.setAttribute('aria-pressed',b.classList.contains('sel')); opts.forEach(x=>x.classList.remove('right','wrong')); $('fb').textContent='';});
+  $('check').onclick=()=>{
+    let miss=0, bad=0;
+    opts.forEach((b,k)=>{ const sel=b.classList.contains('sel'), good=s.opts[k][1];
+      if(sel&&good) b.classList.add('right'); if(sel&&!good){b.classList.add('wrong');bad++} if(!sel&&good) miss++; });
+    const fb=$('fb');
+    if(!miss&&!bad){ fb.className='fb ok'; fb.textContent=s.ok; opts.forEach(b=>b.disabled=true); $('check').disabled=true; finish(); }
+    else { fb.className='fb no'; fb.textContent = bad ? 'Rot passt nicht. Tippe es noch einmal an, um es wegzunehmen.' : `Fast! Es fehlt noch ${miss===1?'eine Antwort':miss+' Antworten'}.`;
+      if(bad) stage.querySelector('.grid').classList.add('shake'); setTimeout(()=>stage.querySelector('.grid')?.classList.remove('shake'),700); }
+  };
+}
+
+function seq(s){
+  let n=0; const steps=[];
+  const draw=()=>{
+    const sc=s.scenes[n];
+    const order=[...sc.o.keys()].sort((a,b)=>((a+n*2)%3)-((b+n*2)%3));
+    stage.innerHTML=`<h2 tabindex="-1">Hilf Sascha!</h2><p class="count">Schritt ${n+1} von ${s.scenes.length}</p>
+    <p class="q">${sc.q}</p>${sayBtn(sc.q)}
+    <div class="grid" style="margin-top:14px">${order.map(k=>`<button class="opt" data-k="${k}">${sc.o[k][0]}</button>`).join('')}</div>
+    <p class="fb" id="fb"></p>
+    ${steps.length?`<p class="count">Das hast du schon gemacht: ${steps.join(' · ')}</p>`:''}
+    <div class="nav" style="justify-content:flex-start"><button class="btn hide" id="more">${n<s.scenes.length-1?'Nächster Schritt':'Fertig!'}</button></div>${nav(done.has(cur))}`;
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const o=sc.o[+b.dataset.k], fb=$('fb');
+      if(o[1]){ b.classList.add('right'); fb.className='fb ok'; fb.textContent=o[2];
+        stage.querySelectorAll('.opt').forEach(x=>x.disabled=true); $('more').classList.remove('hide'); $('more').focus(); }
+      else { b.classList.add('wrong'); b.disabled=true; fb.className='fb no'; fb.textContent=o[2]; }
+    });
+    $('more').onclick=()=>{ steps.push(['trösten','Lehrerin holen','ins Warme','trockene Sachen','warmer Tee','dableiben'][n]);
+      if(n<s.scenes.length-1){n++;draw();} else { stage.querySelector('.q').textContent='Geschafft! Sascha ist wieder warm und lacht.'; $('fb').textContent='Du hast alle 6 Schritte richtig gemacht!'; $('more').classList.add('hide'); finish(); } };
+  };
+  draw();
+}
+
+function alarm(){
+  const txt='Stell dir vor: Ein Kind war sehr lange im kalten Schnee. Es zittert auf einmal nicht mehr, ist ganz müde und antwortet kaum noch. Das ist ein Notfall!';
+  stage.innerHTML=`<h2 tabindex="-1">Achtung, Notfall!</h2>
+  <div class="alarm"><p class="story" style="margin:0">${txt}</p>${sayBtn(txt)}</div>
+  <p class="q">Was ist jetzt richtig?</p>
+  <div class="grid" id="ag">
+   <button class="opt" data-k="1">Sofort einen Erwachsenen holen und den Notruf 112 rufen. Bei dem Kind bleiben.</button>
+   <button class="opt" data-k="0">Das Kind kräftig an Armen und Beinen rubbeln.</button>
+   <button class="opt" data-k="0">Das Kind schnell herumlaufen lassen, damit es warm wird.</button>
+  </div><p class="fb" id="fb"></p>
+  <div id="call" class="hide"><p class="q">Übe den Notruf: Tippe die Nummer.</p>
+   <div class="screen" id="scr" aria-live="polite"></div>
+   <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(d=>d===''?'<span></span>':`<button data-d="${d}" aria-label="${d==='⌫'?'löschen':d}">${d}</button>`).join('')}</div>
+   <p class="fb" id="fb2"></p></div>${nav(done.has(cur))}`;
+  stage.querySelectorAll('#ag .opt').forEach(b=>b.onclick=()=>{
+    const fb=$('fb');
+    if(b.dataset.k==='1'){ b.classList.add('right'); fb.className='fb ok'; fb.textContent='Richtig! Dann helfen Profis. Nicht rubbeln und nicht bewegen. Du bleibst da und tröstest.';
+      stage.querySelectorAll('#ag .opt').forEach(x=>x.disabled=true); $('call').classList.remove('hide'); }
+    else { b.classList.add('wrong'); b.disabled=true; fb.className='fb no'; fb.textContent='Nein, das ist jetzt gefährlich. Das Kind soll sich nicht bewegen. Hol Hilfe!'; }
+  });
+  let num='';
+  stage.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{
+    const d=b.dataset.d; if(d==='⌫') num=num.slice(0,-1); else if(num.length<3) num+=d;
+    $('scr').textContent=num; const f=$('fb2');
+    if(num.length===3){ if(num==='112'){ f.className='fb ok'; f.innerHTML='Super! Die 112 ist der Notruf. Sag dann: <b>Wo</b> bist du? <b>Was</b> ist passiert? <b>Wer</b> ruft an? Dann warte auf Fragen und leg nicht auf.'; finish(); }
+      else { f.className='fb no'; f.textContent='Das ist nicht der Notruf. Lösche und versuch es noch einmal.'; } }
+    else f.textContent='';
+  });
+}
+
+function cert(){
+  const all=done.size>=S.length-1;
+  stage.innerHTML=`<h2 tabindex="-1">Dein Ersthelfer-Ausweis</h2>
+  ${all?'':`<p class="lead">Du hast noch nicht alle Stationen geschafft. Schau oben, welche noch fehlen.</p>`}
+  <p><label for="nm">Wie heißt du?</label><br><input type="text" id="nm" maxlength="30" autocomplete="off"></p>
+  <div class="cert"><p style="margin:0;font-family:Fredoka,Andika,sans-serif;font-size:22px">Ersthelfer-Kind bei Kälte</p>
+   <div class="name" id="cn"></div>
+   <p>weiß, was bei Unterkühlung zu tun ist:</p>
+   <ol><li>Trösten und beruhigen</li><li>Erwachsene holen</li><li>Ins Warme bringen</li><li>Trockene, warme Sachen anziehen</li><li>Warmen Tee mit Zucker trinken lassen</li><li>Nicht allein lassen</li></ol>
+   <p><b>Notfall? 112!</b></p></div>${nav(true)}`;
+  $('nm').oninput=e=>{ $('cn').textContent=e.target.value; };
+  if(all){ done.add(cur); progress(); }
+}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g&&!g.disabled){ go(+g.dataset.go); return; }
+  const s=e.target.closest('[data-say]'); if(s) speak(s.dataset.say);
+});
+go(0);
+}
+</script>
+</body>
+</html>
