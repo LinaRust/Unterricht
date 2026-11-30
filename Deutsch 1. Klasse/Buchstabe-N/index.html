@@ -177,8 +177,8 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
     <div class="slide">
       <div>
         <h2>So sieht das N aus</h2>
-        <p><b>Großes N:</b> hoch – schräg runter – wieder hoch.</p>
-        <p><b>Kleines n:</b> runter – ein Stück zurück hoch – Bogen – runter.</p>
+        <p><b>Großes N:</b> oben anfangen – runter – wieder hoch – schräg runter – hoch.</p>
+        <p><b>Kleines n:</b> runter – ein Stück zurück hoch – Bogen – runter – kleiner Schwung nach rechts.</p>
         <div class="row"><button class="btn" id="replay">Nochmal zeigen</button></div>
         <div class="tip"><b>Suchauftrag:</b> Wo findet ihr ein N im Klassenzimmer? An der Tür, auf Namensschildern, in Büchern …</div>
       </div>
@@ -186,11 +186,11 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
         <svg viewBox="0 0 400 200" id="ani" class="play" aria-label="Schreibweise von N und n">
           <rect x="0" y="0" width="400" height="200" rx="18" fill="var(--yel)"/>
           <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="80" y2="80"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
-          <path d="M80 130 L80 30 L160 130 L160 30" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-          <path d="M240 80 L240 130 L240 100 C240 86 252 80 270 80 C288 80 300 88 300 102 L300 130" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-          <path class="stroke s1" pathLength="1" d="M80 130 L80 30 L160 130 L160 30"/>
-          <path class="stroke s2" pathLength="1" d="M240 80 L240 130 L240 100 C240 86 252 80 270 80 C288 80 300 88 300 102 L300 130"/>
-          <circle cx="80" cy="130" r="9" fill="var(--no)"/><circle cx="240" cy="80" r="9" fill="var(--no)"/>
+          <path d="M80 30 L80 130 L80 30 L160 130 L160 30" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+          <path d="M240 80 L240 130 L240 100 C240 86 252 80 270 80 C288 80 300 88 300 102 L300 120 C300 128 305 131 313 129" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+          <path class="stroke s1" pathLength="1" d="M80 30 L80 130 L80 30 L160 130 L160 30"/>
+          <path class="stroke s2" pathLength="1" d="M240 80 L240 130 L240 100 C240 86 252 80 270 80 C288 80 300 88 300 102 L300 120 C300 128 305 131 313 129"/>
+          <circle cx="80" cy="30" r="9" fill="var(--no)"/><circle cx="240" cy="80" r="9" fill="var(--no)"/>
         </svg>
       </div>
     </div>
@@ -201,7 +201,7 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
         <ol>
           <li>Schreibt das N groß in die Luft.</li>
           <li>Schreibt es eurem Nachbarkind auf den Rücken.</li>
-          <li>Spurt es hier mit dem Finger nach.</li>
+          <li>Spurt es hier mit dem Finger nach. Startet immer am roten Punkt.</li>
         </ol>
         <div class="row"><button class="btn" id="clear">Löschen</button></div>
       </div>
@@ -209,9 +209,10 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
         <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
           <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="80" y2="80"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
           <g fill="none" stroke="var(--sl)" stroke-width="6" stroke-dasharray="4 10" stroke-linecap="round" opacity=".7">
-            <path d="M70 130 L70 30 L150 130 L150 30"/>
-            <path d="M230 80 L230 130 L230 100 C230 86 242 80 260 80 C278 80 290 88 290 102 L290 130"/>
+            <path d="M70 30 L70 130 L70 30 L150 130 L150 30"/>
+            <path d="M230 80 L230 130 L230 100 C230 86 242 80 260 80 C278 80 290 88 290 102 L290 120 C290 128 295 131 303 129"/>
           </g>
+          <circle cx="70" cy="30" r="8" fill="var(--no)"/><circle cx="230" cy="80" r="8" fill="var(--no)"/>
         </svg>
         <canvas id="cv" aria-label="Schreibfläche"></canvas>
       </div>
