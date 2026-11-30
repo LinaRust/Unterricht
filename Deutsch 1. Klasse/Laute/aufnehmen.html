@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Laute und Silben aufnehmen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich und ruhig – ein Werkzeug für die Lehrerin
+   IDEA: ein Aufnahmepult: oben das große Mikrofon für die nächste Silbe, darunter die Liste zum Abhaken
+   PICTURE: die aktuelle Silbe riesig in Leseschrift, darunter ein Fortschrittsring beim Aufnehmen
+   COLOUR and TYPE: Meeresblau wie die Walklasse, Rot nur für „Aufnahme läuft“, Grün für fertig; Andika + Fredoka
+   LAYOUT: Pult oben, Gruppen als Kachelraster, Speichern-Leiste unten fest */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6f4fb,#0b2038);--ink:light-dark(#10305a,#e8f3fc);--card:light-dark(#fff,#13325a);
+--soft:light-dark(#d4ebf7,#1a3e68);--sh:light-dark(#bcdcee,#06142a);--sea:#2f86d6;--rec:#e0533f;--ok:#2b9a57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #fcd43a;outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+h1{font-weight:600;font-size:clamp(30px,4.6vw,46px);line-height:1.1;margin:0 0 8px}
+.lead{margin:0 0 18px;max-width:68ch}
+.desk{background:var(--card);border-radius:28px;box-shadow:0 6px 24px light-dark(#2f86d622,#0006);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.now{text-align:center}
+.now .k{font:700 clamp(80px,14vw,150px)/1.1 Andika,sans-serif}
+.now .h{font-size:18px;opacity:.8;min-height:1.5em}
+.ctl{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.big{border:0;border-radius:20px;min-height:72px;font-size:24px;font-weight:600;color:#fff;background:var(--sea);box-shadow:0 5px 0 #1f629f;display:flex;align-items:center;justify-content:center;gap:12px}
+.big.rec{background:var(--rec);box-shadow:0 5px 0 #a83a2b}
+.big svg{width:30px;height:30px}
+.btn{border:0;border-radius:14px;min-height:48px;padding:8px 16px;background:var(--soft);box-shadow:0 3px 0 var(--sh);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--rec)}
+.msg{font-size:16px;min-height:1.5em}
+.msg.err{color:var(--rec)}
+h2{font-weight:600;font-size:22px;margin:28px 0 10px}
+h2 small{font-weight:500;font-size:16px;opacity:.75;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.it{background:var(--card);border-radius:18px;border:3px solid transparent;box-shadow:0 4px 0 var(--sh);padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.it.cur{border-color:var(--sea)}.it.done{border-color:var(--ok)}
+.it .k{font:700 40px/1.1 Andika,sans-serif;border:0;background:none;padding:0}
+.it .row{display:flex;gap:6px;width:100%}
+.it .row button{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600}
+.it .row button.r{background:var(--rec);color:#fff}
+.it .st{font-size:14px;opacity:.8}
+.it.done .st{color:var(--ok);opacity:1;font-weight:600}
+.save{position:fixed;left:0;right:0;bottom:0;background:var(--card);box-shadow:0 -4px 20px light-dark(#10305a22,#0008);padding:12px max(4vw,14px)}
+.save .in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.save .count{font-weight:600;flex:1;min-width:180px}
+.save .go{background:var(--ok);color:#fff;box-shadow:0 3px 0 #1d6b3c}
+.steps{background:var(--card);border-radius:20px;padding:16px 22px;margin-top:28px}
+.steps ol{margin:6px 0;padding-left:1.3em}
+@media(max-width:700px){.desk{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Laute und Silben aufnehmen</h1>
+  <p class="lead">Sprich jede Silbe und jeden Laut einmal ein. Deine Aufnahmen werden danach in der Leseübung und in den N-Seiten abgespielt, statt der Computerstimme. Mitlaute bitte als <b>Laut</b> sprechen und lang ziehen („mmm“, nicht „em“), Selbstlaute und Silben lang und deutlich: „maa“, „see“, „nuu“.</p>
+
+  <div class="desk">
+    <div class="now">
+      <div class="k" id="nk">ma</div>
+      <div class="h" id="nh"></div>
+    </div>
+    <div class="ctl">
+      <button class="big" id="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="rl">Aufnehmen</span></button>
+      <div class="bar" aria-hidden="true"><i id="pb"></i></div>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="hear">Anhören</button>
+        <button class="btn" id="nextb">Weiter →</button>
+      </div>
+      <p class="msg" id="msg">Tipp: Mit der Leertaste nimmst du die markierte Silbe auf. Danach springt die Markierung zur nächsten.</p>
+    </div>
+  </div>
+
+  <div id="groups"></div>
+
+  <div class="steps">
+    <b>Wenn alles grün ist:</b>
+    <ol>
+      <li>Unten auf <b>Aufnahmen speichern</b> tippen. Die Datei <i>walklasse-aufnahmen.json</i> landet in deinem Download-Ordner.</li>
+      <li>Die Datei im Chat an Claude schicken. Claude schneidet die Aufnahmen zu, gleicht die Lautstärke an und baut sie in die Übungen ein.</li>
+    </ol>
+    Deine Aufnahmen bleiben in diesem Browser gespeichert, auch wenn du die Seite schließt. Du kannst also jederzeit weitermachen.
+  </div>
+</div>
+
+<div class="save"><div class="in">
+  <span class="count" id="count">0 von 34 aufgenommen</span>
+  <button class="btn" id="clear">Alle löschen</button>
+  <button class="btn go" id="dl">Aufnahmen speichern</button>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const G=[
+ {t:'Laute',h:'lang ziehen, nur der Laut – nicht der Buchstabenname',k:['m','n','l','s'],show:{m:'mmm',n:'nnn',l:'lll',s:'sss'}},
+ {t:'Selbstlaute',h:'lang gesprochen',k:['a','e','i','o','u']},
+ {t:'Silben mit M',h:'lang: maa, mee, mii …',k:['ma','me','mi','mo','mu']},
+ {t:'Silben mit L',h:'',k:['la','le','li','lo','lu']},
+ {t:'Silben mit S',h:'weiches S wie in „Sonne“',k:['sa','se','si','so','su']},
+ {t:'Silben mit N',h:'',k:['na','ne','ni','no','nu']},
+ {t:'Silben mit N am Ende',h:'kurz: an, en, in, on, un',k:['an','en','in','on','un']}];
+const ALL=G.flatMap(g=>g.k.map(k=>({k,show:(g.show&&g.show[k])||k,h:g.h})));
+const LS='walklasse-aufnahmen';
+let rec={};try{rec=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){rec={}}
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(rec))}catch(e){msg('Speicher im Browser ist voll – bitte jetzt „Aufnahmen speichern“ tippen.',true)}};
+let cur=ALL.findIndex(x=>!rec[x.k]);if(cur<0)cur=0;
+const msg=(t,err)=>{const m=$('#msg');m.textContent=t;m.className='msg'+(err?' err':'')};
+
+$('#groups').innerHTML=G.map(g=>`<h2>${g.t}${g.h?`<small>${g.h}</small>`:''}</h2><div class="grid">${g.k.map(k=>{const i=ALL.findIndex(x=>x.k===k);return `<div class="it" data-i="${i}"><button class="k" data-play="${i}" aria-label="${ALL[i].show} anhören">${ALL[i].show}</button><span class="st"></span><div class="row"><button class="r" data-rec="${i}">Aufnehmen</button><button data-play="${i}">Hören</button></div></div>`}).join('')}</div>`).join('');
+
+const draw=()=>{
+ document.querySelectorAll('.it').forEach(el=>{const i=+el.dataset.i,k=ALL[i].k;el.classList.toggle('done',!!rec[k]);el.classList.toggle('cur',i===cur);el.querySelector('.st').textContent=rec[k]?'✓ aufgenommen':'noch offen'});
+ $('#nk').textContent=ALL[cur].show;$('#nh').textContent=ALL[cur].h;
+ const n=ALL.filter(x=>rec[x.k]).length;$('#count').textContent=`${n} von ${ALL.length} aufgenommen`;
+};
+draw();
+
+let stream=null,busy=false;
+const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+const play=i=>{const d=rec[ALL[i].k];if(!d){msg('Diese Silbe ist noch nicht aufgenommen.');return}try{new Audio(d).play().catch(()=>{})}catch(e){}};
+async function record(i){
+ if(busy)return;cur=i;draw();
+ if(!window.MediaRecorder){msg('Dieser Browser kann nicht aufnehmen. Bitte Chrome, Edge oder Safari verwenden.',true);return}
+ try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+ catch(e){msg('Kein Zugriff aufs Mikrofon. Bitte oben in der Adressleiste das Mikrofon erlauben und noch einmal tippen.',true);return}
+ busy=true;const chunks=[];const mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+ mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ const b=$('#rec'),pb=$('#pb'),dur=2200;
+ mr.onstop=()=>{const blob=new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'});const fr=new FileReader();
+  fr.onload=()=>{rec[ALL[i].k]=fr.result;persist();busy=false;b.classList.remove('rec');$('#rl').textContent='Aufnehmen';pb.style.transition='none';pb.style.width='0';
+   play(i);msg(`„${ALL[i].show}“ aufgenommen. Hör kurz rein – passt es nicht, einfach noch einmal aufnehmen.`);
+   const nx=ALL.findIndex((x,j)=>j>i&&!rec[x.k]);if(nx>=0)cur=nx;draw()};
+  fr.readAsDataURL(blob)};
+ mr.start();b.classList.add('rec');$('#rl').textContent=`Jetzt „${ALL[i].show}“ sprechen …`;msg('Aufnahme läuft …');
+ pb.style.transition='none';pb.style.width='0';void pb.offsetWidth;pb.style.transition=`width ${dur}ms linear`;pb.style.width='100%';
+ setTimeout(()=>mr.stop(),dur);
+}
+$('#rec').onclick=()=>record(cur);
+$('#hear').onclick=()=>play(cur);
+$('#nextb').onclick=()=>{cur=(cur+1)%ALL.length;draw()};
+$('#groups').onclick=e=>{const r=e.target.closest('[data-rec]'),p=e.target.closest('[data-play]');if(r)record(+r.dataset.rec);else if(p){cur=+p.dataset.play;draw();play(cur)}};
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='INPUT'){e.preventDefault();record(cur)}});
+let armed=false;
+$('#clear').onclick=()=>{const b=$('#clear');if(!armed){armed=true;b.textContent='Wirklich alles löschen?';setTimeout(()=>{armed=false;b.textContent='Alle löschen'},4000);return}
+ rec={};persist();armed=false;b.textContent='Alle löschen';cur=0;draw();msg('Alle Aufnahmen gelöscht.')};
+$('#dl').onclick=()=>{const n=ALL.filter(x=>rec[x.k]).length;if(!n){msg('Es gibt noch keine Aufnahmen zum Speichern.',true);return}
+ const data=JSON.stringify({erstellt:new Date().toISOString(),format:mime,aufnahmen:rec});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='walklasse-aufnahmen.json';document.body.append(a);a.click();a.remove();
+ msg(n<ALL.length?`Gespeichert (${n} von ${ALL.length}). Die fehlenden Silben liest weiter die Computerstimme.`:'Gespeichert! Schick die Datei jetzt im Chat an Claude.')};
+}
+</script>
+</body>
+</html>
