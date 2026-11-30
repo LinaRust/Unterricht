@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Einführungen und Übungen · Walklasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika&family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhlich, kindgerecht, klar – eine Spielauswahl für die Grundschule
+   IDEA: ein Blick ins Meer – Wellen und Luftblasen statt Bienenwaben
+   PICTURE: der Wal mit Schulranzen groß in einer hellen Luftblase, darunter die Spielkarten
+   COLOUR and TYPE: Meeresblau als Fläche, Blau für Mathe, Korallenrot für Deutsch; Baloo 2 + Nunito
+   LAYOUT: zentrierter Kopf, zwei große Sprungknöpfe, Karten im Raster, das auf dem Handy einspaltig wird */
+:root{color-scheme:light dark;
+ --bg:light-dark(#e3f3fb,#0b2340);--bg2:light-dark(#d2ebf7,#0e2b4d);
+ --ink:light-dark(#10305a,#e8f3fc);--soft:light-dark(#3b5878,#b6cde3);
+ --card:light-dark(#ffffff,#13355c);--line:light-dark(#c6e2f1,#1f4a78);
+ --mathe:#2f86d6;--deutsch:#e0604f;--sea:#1c4f9c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background-color:var(--bg);
+ background-image:
+  radial-gradient(circle at 20% 30%,transparent 9px,var(--bg2) 10px,var(--bg2) 11px,transparent 12px),
+  radial-gradient(circle at 70% 75%,transparent 5px,var(--bg2) 6px,var(--bg2) 7px,transparent 8px),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q30 4 60 20 T120 20' fill='none' stroke='%238cc4e3' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E");
+ background-size:160px 160px,110px 110px,120px 40px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+header{text-align:center;padding:clamp(20px,4vw,40px) 0 8px}
+.bubble{width:clamp(230px,34vw,320px);aspect-ratio:1;margin:0 auto;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffffff 0 55%,#eaf6fd 75%,#cfe8f6 100%);
+ box-shadow:inset -10px -14px 0 rgba(28,79,156,.08),0 14px 30px rgba(16,48,90,.18);
+ display:grid;place-items:center;overflow:hidden;animation:float 5s ease-in-out infinite}
+.bubble img{width:76%;height:auto;mix-blend-mode:multiply;margin-top:2%}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none}}
+.hello{font-weight:700;color:var(--soft);margin:18px 0 2px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:800}
+.intro{font-size:19px;margin:10px 0 22px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+nav a{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:8px 30px;border-radius:999px;
+ color:#fff;text-decoration:none;font:800 24px/1 "Baloo 2",sans-serif;transition:transform .15s}
+nav a:hover{transform:translateY(-3px)}
+nav a:focus-visible,.card:focus-visible{outline:4px solid #f5b83d;outline-offset:3px}
+.m{background:var(--mathe);box-shadow:0 6px 0 #1f629f}.d{background:var(--deutsch);box-shadow:0 6px 0 #b44535}
+nav svg{width:26px;height:26px}
+section{padding:clamp(32px,5vw,56px) 0 8px;scroll-margin-top:16px}
+h2{font-size:clamp(30px,4vw,40px);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+h2::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;text-decoration:none;
+ box-shadow:0 8px 22px rgba(16,48,90,.12);border:2px solid var(--line);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(16,48,90,.2)}
+.thumb{aspect-ratio:16/9;display:block}
+.thumb svg{width:100%;height:100%;display:block}
+.body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
+.tag{font-weight:700;font-size:14px;color:var(--c);letter-spacing:.02em}
+h3{font-size:26px;line-height:1.15;margin:4px 0 6px}
+.body p{margin:0 0 16px;color:var(--soft)}
+.play{margin-top:auto;align-self:flex-start;background:var(--c);color:#fff;border-radius:999px;padding:8px 20px;font-weight:700}
+.other{display:inline-block;margin-top:18px;color:var(--soft);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;line-height:44px}
+.empty{grid-column:1/-1;background:var(--card);border:2px dashed var(--line);border-radius:22px;padding:28px;text-align:center;color:var(--soft)}
+footer{text-align:center;color:var(--soft);padding:48px 16px 40px;font-size:15px}
+footer svg{width:22px;height:14px;vertical-align:-2px;margin-right:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="bubble"><img src="wal.jpg" alt="Ein fröhlicher blauer Wal mit Schulranzen"></div>
+ <p class="hello">Viel Spaß beim Lernen!</p>
+ <h1>Einführungen und Übungen für die Walklasse</h1>
+ <p class="intro">Hier liegen die Einführungen und Übungen für die Tafel.</p>
+ <nav>
+  <a class="m" href="#mathe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 3v8M2 7h8M14 7h8M15 15l6 6M21 15l-6 6M2 18h8"/></svg>Mathe</a>
+  <a class="d" href="#deutsch"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 7 4l5 16M4 14h6M15 9h3a3 3 0 0 1 0 6h-3V4h2.5a2.5 2.5 0 0 1 0 5"/></svg>Deutsch</a>
+ </nav>
+ <a class="other" href="./">← Zu den Lernspielen</a>
+</header>
+
+<section id="mathe" style="--c:var(--mathe)">
+ <h2>Mathe</h2>
+ <div class="grid" id="g-mathe"></div>
+</section>
+
+<section id="deutsch" style="--c:var(--deutsch)">
+ <h2>Deutsch</h2>
+ <div class="grid" id="g-deutsch"></div>
+</section>
+</div>
+<footer><svg viewBox="0 0 22 14"><path d="M1 8c3-6 10-7 15-3l4-3-1 5 2 4-5-2c-5 4-12 3-15-1z" fill="#2f86d6"/></svg>Läuft im Browser · Tafel, Tablet, PC · ohne Anmeldung, ohne Werbung</footer>
+
+<script>
+{
+const dots=(x,y,n,f,c)=>Array.from({length:n},(_,i)=>`<circle cx="${x+i*22}" cy="${y}" r="8" fill="${i<f?c:'none'}" stroke="${i<f?c:'#fff'}" stroke-width="2" stroke-dasharray="${i<f?'':'3 2'}"/>`).join('');
+const T={
+ box:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6ead7"/><rect x="24" y="24" width="272" height="132" rx="10" fill="#c98a4a" stroke="#7b4a22" stroke-width="8"/><line x1="160" y1="24" x2="160" y2="156" stroke="#7b4a22" stroke-width="8"/>${dots(42,112,5,0)}${dots(42,136,5,4,'#e7a63c')}${dots(178,112,5,0)}${dots(178,136,5,3,'#e7a63c')}</svg>`,
+ five:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#1d2a6b"/><text x="160" y="40" text-anchor="middle" fill="#f5d34a" font-family="Baloo 2" font-weight="800" font-size="21" font-style="italic">ERKENNEN UND ZERLEGEN</text><rect x="16" y="60" width="138" height="104" rx="10" fill="#fff"/>${Array.from({length:7},(_,i)=>`<circle cx="${34+i*16+(i>4?6:0)}" cy="112" r="7" fill="#2e8b3e"/>`).join('')}<rect x="166" y="60" width="138" height="104" rx="10" fill="#fff"/><path d="M205 96l30-22 30 22z" fill="none" stroke="#1d2a6b" stroke-width="3"/><rect x="210" y="96" width="50" height="56" fill="none" stroke="#1d2a6b" stroke-width="3"/><line x1="235" y1="96" x2="235" y2="152" stroke="#1d2a6b" stroke-width="2"/><line x1="210" y1="115" x2="260" y2="115" stroke="#1d2a6b" stroke-width="2"/><line x1="210" y1="134" x2="260" y2="134" stroke="#1d2a6b" stroke-width="2"/><text x="235" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2a6b">6</text></svg>`,
+ tens:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#1d2a6b"/><text x="160" y="40" text-anchor="middle" fill="#f5d34a" font-family="Baloo 2" font-weight="800" font-size="26" font-style="italic">DIE ZEHNER-BANDE</text>${[10,20,100].map((n,i)=>`<rect x="${16+i*100}" y="58" width="88" height="106" rx="10" fill="#26357f" stroke="#4b5fb8" stroke-width="2"/><text x="${60+i*100}" y="98" text-anchor="middle" fill="#f5d34a" font-family="Baloo 2" font-weight="800" font-size="28">${n}</text><rect x="${24+i*100}" y="114" width="72" height="40" rx="6" fill="#fff"/>${Array.from({length:n==100?20:10},(_,k)=>`<rect x="${30+i*100+(k%10)*6.3}" y="${n==100?120+Math.floor(k/10)*14:130}" width="4.5" height="${n==100?10:8}" rx="2" fill="${n==100?'#d6453b':'#3245a8'}"/>`).join('')}`).join('')}</svg>`,
+ silben:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#fde7e2"/><ellipse cx="96" cy="112" rx="58" ry="52" fill="#7ac36a"/><circle cx="76" cy="96" r="12" fill="#fff"/><circle cx="116" cy="96" r="12" fill="#fff"/><circle cx="78" cy="98" r="5" fill="#222"/><circle cx="114" cy="98" r="5" fill="#222"/><path d="M70 128q26 20 52 0" fill="#c0392b"/><path d="M60 66l8-18 10 16M122 64l10-16 8 18" fill="#7ac36a"/><g font-family="Baloo 2" font-weight="800" font-size="26" text-anchor="middle"><rect x="170" y="58" width="64" height="40" rx="10" fill="#e0604f"/><text x="202" y="86" fill="#fff">Wal</text><rect x="240" y="58" width="70" height="40" rx="10" fill="#2f86d6"/><text x="275" y="86" fill="#fff">fisch</text><rect x="170" y="110" width="64" height="40" rx="10" fill="#2f86d6"/><text x="202" y="138" fill="#fff">Mee</text><rect x="240" y="110" width="70" height="40" rx="10" fill="#e0604f"/><text x="275" y="138" fill="#fff">re</text></g></svg>`,
+ nn:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#fdf1cf"/><rect x="34" y="34" width="112" height="112" rx="22" fill="#fcd43a"/><text x="90" y="116" text-anchor="middle" font-family="Andika,Nunito,sans-serif" font-size="74" fill="#3d2b16">Nn</text><g font-family="Andika,Nunito,sans-serif" font-size="40" fill="#3d2b16"><text x="172" y="96"><tspan fill="#c8961e">N</tspan>a</text><text x="230" y="96">se</text></g><path d="M172 110q24 22 48 0M228 110q22 22 44 0" fill="none" stroke="#c8961e" stroke-width="4" stroke-linecap="round"/></svg>`,
+ lumi:`<svg viewBox="0 0 320 180"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="#162447"/>${['A','E','I','O','U'].map((v,i)=>`<circle cx="${40+i*60}" cy="92" r="30" fill="url(#gl)"/><line x1="${40+i*60}" y1="40" x2="${40+i*60}" y2="64" stroke="#8aa0c8" stroke-width="2"/><rect x="${24+i*60}" y="64" width="32" height="46" rx="8" fill="${i==2?'none':'#f5b83d'}" stroke="#f5b83d" stroke-width="3" stroke-dasharray="${i==2?'5 4':''}"/><text x="${40+i*60}" y="96" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="${i==2?'#f5b83d':'#162447'}">${i==2?'?':v}</text>`).join('')}<path d="M0 158q80-16 160 0t160 0V180H0z" fill="#22356b"/></svg>`
+};
+const games={
+ mathe:[],
+ deutsch:[
+  {t:'Einführung: Das N',k:'Klasse 1 · Buchstabe N',d:'Hören, Laut, Schreibrichtung, Nachspuren, Nasen-Spiel und Silbenteppich – sechs Folien für die Tafel.',u:'../Deutsch%201.%20Klasse/Buchstabe-N/index.html',i:'nn'},
+  {t:'Die Leuchter an der Tafel',k:'Klasse 1 · Vokale',d:'Mit Lumi durchs Wörterland: Leuchter antippen, Laute sprechen, aufstehen oder hocken und Silben klatschen.',u:'https://schulelg.github.io/tafel/leuchter/',i:'lumi'}]
+};
+for(const key in games){
+ document.getElementById('g-'+key).innerHTML=games[key].length?games[key].map(g=>`<a class="card" href="${g.u}"${g.u.startsWith('http')?' target="_blank" rel="noopener"':''}><span class="thumb">${T[g.i]}</span><span class="body"><span class="tag">${g.k}</span><h3>${g.t}</h3><p>${g.d}</p><span class="play">Öffnen ▶</span></span></a>`).join(''):'<p class="empty">Hier ist noch nichts abgelegt.</p>';
+}
+}
+</script>
+</body>
+</html>
