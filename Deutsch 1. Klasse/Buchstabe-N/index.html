@@ -280,7 +280,13 @@ const laut=t=>t.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>{const l=w.toLowerCase();
  if(l.length===1)return LV.includes(l)?LL[l]:l.repeat(4);
  if(l.length===2&&!LW.includes(l)){if(!LV.includes(l[0])&&LV.includes(l[1]))return l[0]+LL[l[1]];if(LV.includes(l[0])&&!LV.includes(l[1]))return l+l[1]}
  return w});
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(laut(t));u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+const tts=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(laut(t));u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+/* Eigene Aufnahmen der Lehrerin (Ordner Laute) – Silben und Laute kommen von dort, ganze Wörter von der Sprachausgabe */
+const LAUTE='../Laute/',HAS=new Set('m n l s a e i o u ma me mi mo mu la le li lo lu sa se si so su na ne ni no nu an en in on un'.split(' ')),SND={};
+const say=t=>{const k=String(t).trim().toLowerCase();
+ if(HAS.has(k)){try{speechSynthesis.cancel()}catch(e){}for(const x of Object.values(SND)){try{x.pause()}catch(e){}}
+  const a=SND[k]||(SND[k]=new Audio(LAUTE+k+'.mp3'));try{a.currentTime=0;const p=a.play();if(p)p.catch(()=>tts(t))}catch(e){tts(t)}return}
+ tts(t)};
 let stars=0;
 const win=el=>{stars++;$('#stars').textContent=stars;el.classList.add('ok')};
 const bad=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600)};
@@ -301,7 +307,7 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='A
 $('#covers').innerHTML=['Nase','Nuss','Nest'].map((w,i)=>`<button class="cover" data-w="${w}">${i+1}</button>`).join('');
 $('#covers').onclick=e=>{const c=e.target.closest('.cover');if(!c)return;const w=c.dataset.w;
   c.classList.add('open');c.innerHTML=`${W[w][0]}<small class="arc">${syl(W[w][1])}</small>`;say(w)};
-$('#solve1').onclick=()=>{$('#rev1').hidden=false;say('N wie Nase')};
+$('#solve1').onclick=()=>{$('#rev1').hidden=false;say('n');setTimeout(()=>say('wie Nase'),1600)};
 
 /* Folie 3 */
 $('#replay').onclick=()=>{const a=$('#ani');a.classList.remove('play');void a.getBoundingClientRect();a.classList.add('play')};
