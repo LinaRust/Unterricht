@@ -92,6 +92,7 @@ h1{font-size:clamp(36px,6vw,64px);line-height:1.05;text-align:center}
 .back{display:block;width:max-content;max-width:100%;margin:22px auto 0;color:var(--ink);font-size:18px}
 @media(max-width:600px){.menu{grid-template-columns:minmax(0,1fr)}.builder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.builder .res{grid-column:1/-1;order:-1}.col{flex-direction:row;flex-wrap:wrap;justify-content:center}.hello{flex-direction:column}.bubble::before{display:none}.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stumm .spk,.stumm #hear{display:none!important}
 </style>
 </head>
 <body>
@@ -157,7 +158,10 @@ const laut=t=>t.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>{const l=w.toLowerCase();
 const tts=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(laut(t));u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
 /* Eigene Aufnahmen der Lehrerin (Ordner Laute) – Silben und Laute kommen von dort, ganze Wörter von der Sprachausgabe */
 const LAUTE='../Laute/',HAS=new Set('m n l s a e i o u ma me mi mo mu la le li lo lu sa se si so su na ne ni no nu an en in on un'.split(' ')),SND={};
-const say=t=>{const k=String(t).trim().toLowerCase();
+/* Vorlesen ist vorerst ausgeschaltet. Sobald die eigenen Aufnahmen da sind, hier true eintragen. */
+const VORLESEN=false;
+if(!VORLESEN)document.documentElement.classList.add('stumm');
+const say=t=>{if(!VORLESEN)return;const k=String(t).trim().toLowerCase();
  if(HAS.has(k)){try{speechSynthesis.cancel()}catch(e){}for(const x of Object.values(SND)){try{x.pause()}catch(e){}}
   const a=SND[k]||(SND[k]=new Audio(LAUTE+k+'.mp3'));try{a.currentTime=0;const p=a.play();if(p)p.catch(()=>tts(t))}catch(e){tts(t)}return}
  tts(t)};
@@ -232,7 +236,7 @@ function teppich(){
  dots.innerHTML='';let big=false;
  const cells=C.flatMap(c=>V.map(v=>c+v.toLowerCase()));
  const draw=()=>{const g=stage.querySelector('.carpet');g.innerHTML=cells.map((s,i)=>`<button data-s="${s}" class="${i%2?'':''}"><span class="s ${Math.floor(i/5)%2?'l':'d'}">${big?s:s.toLowerCase()}</span></button>`).join('')};
- stage.innerHTML=`<p class="q">Lest die Silben gemeinsam. Tippt auf eine Silbe, dann wird sie vorgelesen.</p>
+ stage.innerHTML=`<p class="q">${VORLESEN?'Lest die Silben gemeinsam. Tippt auf eine Silbe, dann wird sie vorgelesen.':'Lest die Silben gemeinsam. Tippt auf eine Silbe, dann leuchtet sie auf.'}</p>
  <div class="carpet"></div>
  <div class="row"><button class="btn" id="blitz">Blitzlesen</button><button class="btn ghost" id="case">Groß / klein</button><button class="btn ghost" id="vow">Nur Selbstlaute</button></div>
  <button class="flash" id="flash" aria-live="polite"></button>`;
