@@ -4,6 +4,7 @@ Interaktive Einführungen und Übungen zu den Buchstaben, passend zur Fibel „F
 
 | Buchstabe | Inhalt | Datei |
 |---|---|---|
-| Nn | Einführung (6 Folien: Hören, Laut, Schreibrichtung, Nachspuren, Nasen-Spiel, Silbenteppich) und 6 Übungen | `Buchstabe-N/index.html` |
+| Nn | Einführung (6 Folien: Hören, Laut, Schreibrichtung, Nachspuren, Nasen-Spiel, Silbenteppich) | `Buchstabe-N/index.html` |
+| Nn | Übungen (N hören, Lautposition, Leuchter, Silben bauen, Sätze lesen, Buchstaben-Jagd) | `Buchstabe-N/uebung.html` |
 
-Jede Seite ist eine einzelne HTML-Datei. Sie läuft im Browser, auch am Whiteboard oder auf Tablets. Die Einführung öffnet sich zuerst, die Übungen sind über den Reiter „Üben“ erreichbar (oder direkt mit `#ueben` am Ende der Adresse).
+Jede Seite ist eine einzelne HTML-Datei. Sie läuft im Browser, auch am Whiteboard oder auf Tablets. Einführung und Übung sind untereinander verlinkt.
