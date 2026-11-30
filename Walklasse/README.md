@@ -5,7 +5,7 @@ Startseite mit allen Lernspielen für die Walklasse, sortiert nach Mathe und Deu
 | Bereich | Spiele |
 |---|---|
 | Mathe | Die Schüttelbox, Erkennen und Zerlegen, Die Zehner-Bande |
-| Deutsch | Das N (Übungen aus `Deutsch 1. Klasse/Buchstabe-N/uebung.html`), Silbenmonster, Die Leuchter |
+| Deutsch | Silben und Wörter lesen (`Deutsch 1. Klasse/Lesen-Silben/`), Das N (Übungen aus `Deutsch 1. Klasse/Buchstabe-N/uebung.html`), Silbenmonster, Die Leuchter |
 
 Die Seite ist eine einzelne HTML-Datei mit dem Walbild `wal.jpg`. Sie läuft im Browser, auch am Whiteboard oder auf Tablets.
 

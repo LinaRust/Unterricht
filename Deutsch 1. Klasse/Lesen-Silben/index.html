@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Silben und Wörter lesen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, ermutigend, wenig Text – für Kinder, die gerade lesen lernen
+   IDEA: ein Lese-Meer: der Wal begleitet, Silben schwimmen als Karten mit Silbenbögen
+   PICTURE: große Silben und Wörter in Leseschrift, dunkel/hell im Silbenwechsel, Bilder groß
+   COLOUR and TYPE: Meeresblau als Grund, Silben dunkelblau/hellblau, Sonnengelb als Belohnung; Andika + Fredoka
+   LAYOUT: Menü mit 5 Karten, Übung zentriert, Haus-Knopf und Fortschrittspunkte oben */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6f4fb,#0b2038);--ink:light-dark(#10305a,#e8f3fc);--card:light-dark(#fff,#13325a);
+--soft:light-dark(#d4ebf7,#1a3e68);--sh:light-dark(#bcdcee,#06142a);
+--sd:light-dark(#12306b,#f4f8ff);--sl:light-dark(#3b9be0,#8fd0ff);
+--sea:#2f86d6;--yel:#fcd43a;--ok:#2b9a57;--no:#e0533f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+[hidden]{display:none!important}
+.screen{max-width:1060px;margin:0 auto;padding:clamp(14px,3vw,30px) max(4vw,14px) 40px}
+h1,h2{font-family:Fredoka,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;text-align:center}
+.abc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 20px}
+.abc span{background:var(--card);border-radius:12px;padding:2px 12px;font-size:24px;box-shadow:0 3px 0 var(--sh)}
+.hello{display:flex;align-items:center;gap:clamp(12px,3vw,28px);max-width:860px;margin:0 auto 24px}
+.hello img{width:clamp(90px,13vw,130px);flex:none;border-radius:50%;background:#fff;padding:6px;mix-blend-mode:normal}
+.bubble{position:relative;background:var(--card);border-radius:24px;padding:14px 24px;font-size:clamp(24px,3.2vw,38px);box-shadow:0 6px 0 var(--sh);flex:1}
+.bubble::before{content:"";position:absolute;left:-13px;top:50%;margin-top:-13px;border:13px solid transparent;border-left:0;border-right-color:var(--card)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:960px;margin:0 auto}
+.mcard{background:var(--card);border:0;border-radius:24px;box-shadow:0 7px 0 var(--sh);padding:20px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.mcard:hover{transform:translateY(-3px)}.mcard:active{transform:translateY(3px);box-shadow:0 3px 0 var(--sh)}
+.mcard .prev{font-size:clamp(34px,4.6vw,48px);min-height:1.5em;display:flex;align-items:center;gap:8px}
+.mcard .t{font:600 clamp(22px,2.6vw,30px) Fredoka,sans-serif}
+.mcard .desc{font-size:16px;opacity:.75;text-align:center}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.home{width:56px;height:56px;border-radius:16px;border:0;background:var(--card);box-shadow:0 4px 0 var(--sh);display:grid;place-items:center;flex:none}
+.home svg{width:28px;height:28px}
+.top h2{font-size:clamp(24px,3.4vw,38px);flex:1}
+.dots{display:flex;gap:8px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--card);border:2px solid var(--sl)}
+.dots i.on{background:var(--sl)}.dots i.ok{background:var(--yel);border-color:var(--yel)}
+.stage{background:var(--card);border-radius:28px;box-shadow:0 6px 24px light-dark(#2f86d622,#0006);padding:clamp(18px,3.5vw,40px);min-height:min(70vh,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px)}
+.q{font-size:clamp(20px,2.4vw,26px);text-align:center;opacity:.85}
+/* Silben mit Bögen */
+.w{white-space:nowrap}
+.s{display:inline-block;padding:0 .04em .16em;border-bottom:.08em solid currentColor;border-radius:0 0 50% 50%/0 0 .3em .3em;margin:0 .02em}
+.s.d{color:var(--sd)}.s.l{color:var(--sl)}
+.big{font-size:clamp(64px,12vw,140px);line-height:1.1}
+.mid{font-size:clamp(40px,6vw,64px);line-height:1.15}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);width:min(100%,720px)}
+.pic{border:3px solid transparent;background:var(--soft);border-radius:22px;aspect-ratio:1;font-size:clamp(56px,10vw,104px);display:grid;place-items:center;transition:transform .15s}
+.pic:hover{transform:translateY(-3px)}
+.opts{display:flex;flex-direction:column;gap:14px;width:min(100%,520px)}
+.opt{border:3px solid var(--soft);background:var(--card);border-radius:20px;min-height:84px;font-size:clamp(38px,5.5vw,56px);box-shadow:0 5px 0 var(--sh)}
+.ok{border-color:var(--ok)!important;background:light-dark(#e3f5e9,#17432a)!important}
+.no{animation:shake .4s;border-color:var(--no)!important}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.emoji{font-size:clamp(90px,16vw,170px);line-height:1}
+.slots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:96px}
+.slot{min-width:120px;min-height:90px;border:3px dashed var(--sl);border-radius:18px;display:grid;place-items:center;font-size:clamp(40px,6vw,60px);padding:0 10px}
+.tiles{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.tile{border:0;background:var(--yel);color:#10305a;border-radius:18px;min-width:110px;min-height:84px;padding:0 18px;font-size:clamp(38px,5.5vw,54px);box-shadow:0 5px 0 #c9a41e}
+.tile:disabled{visibility:hidden}
+/* Silbenteppich */
+.carpet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,14px);width:min(100%,820px)}
+.carpet button{border:3px solid var(--soft);background:var(--card);border-radius:18px;min-height:clamp(64px,10vw,96px);font-size:clamp(32px,5vw,54px);box-shadow:0 4px 0 var(--sh)}
+.carpet button.hl{background:var(--yel);color:#10305a;border-color:var(--yel)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{border:0;background:var(--sea);color:#fff;border-radius:16px;padding:12px 22px;font:600 20px Fredoka,sans-serif;min-height:52px;box-shadow:0 4px 0 #1f629f}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--sh)}
+.flash{min-height:1.3em;font-size:clamp(90px,16vw,180px);line-height:1.2;border:0;background:none;padding:0 .2em}
+/* Silben bauen */
+.builder{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,3vw,40px);align-items:center;width:min(100%,860px)}
+.col{display:flex;flex-direction:column;gap:10px}
+.col button{width:clamp(70px,10vw,96px);height:clamp(62px,9vw,84px);border-radius:18px;border:3px solid var(--soft);background:var(--card);font-size:clamp(34px,5vw,50px);box-shadow:0 4px 0 var(--sh)}
+.col button.on{background:var(--sl);border-color:var(--sl);color:#fff}
+.col.v button.on{background:var(--yel);border-color:var(--yel);color:#10305a}
+.res{text-align:center}
+.res .big{display:block;margin-bottom:10px}
+.res .c{color:var(--sd);display:inline-block;animation:slide .5s ease-out}
+@keyframes slide{from{transform:translateX(-60px);opacity:0}}
+.fb{font:600 clamp(22px,3vw,30px) Fredoka,sans-serif;min-height:1.4em;text-align:center}
+.done{text-align:center}
+.stars{font-size:clamp(54px,9vw,90px);letter-spacing:.1em;color:var(--yel)}
+.foot{font-size:14px;opacity:.7;text-align:center;margin-top:14px}
+.back{display:block;width:max-content;max-width:100%;margin:22px auto 0;color:var(--ink);font-size:18px}
+@media(max-width:600px){.builder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.builder .res{grid-column:1/-1;order:-1}.col{flex-direction:row;flex-wrap:wrap;justify-content:center}.hello{flex-direction:column}.bubble::before{display:none}.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="house" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<main>
+<!-- Menü -->
+<section class="screen" id="v-menu">
+  <h1>Silben und Wörter lesen</h1>
+  <div class="abc" aria-label="Gelernte Buchstaben"><span>Aa</span><span>Mm</span><span>Ii</span><span>Oo</span><span>Uu</span><span>Ll</span><span>Ee</span><span>Ss</span><span>Nn</span></div>
+  <div class="hello">
+    <img src="../../Walklasse/wal.jpg" alt="Der Wal der Walklasse">
+    <div class="bubble">Hallo! Was möchtest du heute lesen?</div>
+  </div>
+  <div class="menu" id="menu"></div>
+  <p class="foot">Alle Silben und Wörter bestehen nur aus den Buchstaben, die ihr schon kennt.</p>
+  <a class="back" href="../../Walklasse/">← Zu den Lernspielen der Walklasse</a>
+</section>
+
+<!-- Übung -->
+<section class="screen" id="v-game" hidden>
+  <div class="top">
+    <button class="home" id="home" aria-label="Zurück zum Menü"><svg><use href="#house"/></svg></button>
+    <h2 id="g-title"></h2>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="stage" id="stage"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+/* Wörter: nur A M I O U L E S N */
+const W=[
+ {w:'O-ma',e:'👵',x:['A-mo','O-so']},
+ {w:'Ma-ma',e:'👩',x:['Ma-na','Mi-ma']},
+ {w:'Na-se',e:'👃',x:['Sa-ne','Nu-se']},
+ {w:'In-sel',e:'🏝️',x:['En-sel','In-sal']},
+ {w:'La-ma',e:'🦙',x:['Ma-la','Li-ma']},
+ {w:'Li-mo',e:'🥤',x:['Lo-mi','Li-mu']},
+ {w:'Me-lo-ne',e:'🍉',x:['Mo-le-ne','Me-la-ne']},
+ {w:'Son-ne',e:'☀️',x:['San-ne','Son-na']},
+ {w:'Li-ne-al',e:'📏',x:['Le-ni-al','Li-na-el']},
+ {w:'Li-mo-ne',e:'🍋',x:['Le-mo-ne','Li-mo-na']},
+ {w:'A-na-nas',e:'🍍',x:['A-na-sam','A-ma-nas']},
+ {w:'Nuss',e:'🌰',x:['Luss','Nuls']},
+ {w:'Mann',e:'👨',x:['Nann','Mamm']},
+ {w:'Lamm',e:'🐑',x:['Lemm','Mall']}];
+const plain=w=>w.replace(/-/g,'');
+const syl=w=>'<span class="w">'+w.split('-').map((s,i)=>`<span class="s ${i%2?'l':'d'}">${s}</span>`).join('')+'</span>';
+const C=['M','L','S','N'],V=['A','E','I','O','U'];
+/* Sprachausgabe */
+let voice=null;const pick=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+
+const GAMES=[
+ {id:'teppich',t:'Silbenteppich',d:'Silben lesen und anhören – auch als Blitzlesen',p:syl('ma')+' '+syl('lo')+' '+syl('su')},
+ {id:'bauen',t:'Silben bauen',d:'Mitlaut und Selbstlaut zusammenschieben',p:'<span class="s d">M</span>+<span class="s l">a</span>'},
+ {id:'bild',t:'Welches Bild passt?',d:'Lies das Wort und tippe auf das Bild',p:'👃 🦙 🍉'},
+ {id:'wort',t:'Wörter bauen',d:'Setze die Silben in die richtige Reihenfolge',p:syl('Me-lo-ne')},
+ {id:'genau',t:'Lies genau!',d:'Welches Wort gehört zum Bild?',p:'🦙 '+syl('La-ma')}];
+$('#menu').innerHTML=GAMES.map(g=>`<button class="mcard" data-g="${g.id}"><span class="prev">${g.p}</span><span class="t">${g.t}</span><span class="desc">${g.d}</span></button>`).join('');
+$('#menu').onclick=e=>{const b=e.target.closest('.mcard');if(b)start(b.dataset.g)};
+$('#home').onclick=()=>show('menu');
+
+const show=v=>{$('#v-menu').hidden=v!=='menu';$('#v-game').hidden=v==='menu';try{speechSynthesis.cancel()}catch(e){};scrollTo(0,0)};
+const stage=$('#stage'),dots=$('#dots');
+let cur=null,tasks=[],ti=0,firstTry=true,score=0;
+
+function start(id){
+ cur=id;const g=GAMES.find(x=>x.id===id);$('#g-title').textContent=g.t;show('game');
+ if(id==='teppich')return teppich();
+ if(id==='bauen')return bauen();
+ const pool=id==='wort'?W.filter(x=>x.w.includes('-')):W;
+ tasks=mix(pool).slice(0,5);ti=0;score=0;next();
+}
+function setDots(){dots.innerHTML=tasks.map((_,i)=>`<i class="${i<ti?(tasks[i].ok?'ok':'on'):''}"></i>`).join('')}
+function next(){
+ if(ti>=tasks.length)return done();
+ firstTry=true;setDots();const t=tasks[ti];
+ if(cur==='bild'){
+  const others=mix(W.filter(x=>x!==t)).slice(0,2);
+  const opts=mix([t,...others]);
+  stage.innerHTML=`<p class="q">Lies das Wort. Welches Bild passt?</p><div class="big">${syl(t.w)}</div>
+  <div class="pics">${opts.map(o=>`<button class="pic" data-w="${o.w}" aria-label="Bild ${opts.indexOf(o)+1}">${o.e}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
+  stage.querySelector('.pics').onclick=e=>{const b=e.target.closest('.pic');if(b)check(b,b.dataset.w===t.w,t)};
+ }
+ if(cur==='genau'){
+  const opts=mix([t.w,...t.x]);
+  stage.innerHTML=`<div class="emoji" aria-hidden="true">${t.e}</div><p class="q">Welches Wort passt zum Bild? Lies genau!</p>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-w="${o}">${syl(o)}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
+  stage.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(b)check(b,b.dataset.w===t.w,t)};
+ }
+ if(cur==='wort'){
+  const parts=t.w.split('-');let pos=0;
+  let order=mix(parts.map((p,i)=>i));if(order.every((v,i)=>v===i))order.reverse();
+  stage.innerHTML=`<div class="emoji" aria-hidden="true">${t.e}</div><p class="q">Tippe die Silben der Reihe nach an.</p>
+  <div class="slots">${parts.map(()=>'<span class="slot"></span>').join('')}</div>
+  <div class="tiles">${order.map(i=>`<button class="tile" data-i="${i}">${parts[i]}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
+  const slots=stage.querySelectorAll('.slot');
+  stage.querySelector('.tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;
+   if(+b.dataset.i===pos){say(parts[pos]);slots[pos].innerHTML=`<span class="s ${pos%2?'l':'d'}">${parts[pos]}</span>`;b.disabled=true;pos++;
+    if(pos===parts.length){slots.forEach(s=>s.classList.add('ok'));win(t)}}
+   else{firstTry=false;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};
+ }
+}
+function check(b,right,t){
+ if(stage.dataset.lock==='1')return;
+ if(right){b.classList.add('ok');win(t)}
+ else{firstTry=false;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#fb').textContent='Lies noch einmal genau.'}
+}
+function win(t){
+ stage.dataset.lock='1';t.ok=firstTry;if(firstTry)score++;
+ $('#fb').textContent=mix(['Super gelesen!','Richtig!','Toll gemacht!','Prima!'])[0];
+ setTimeout(()=>say(plain(t.w)),250);
+ setTimeout(()=>{stage.dataset.lock='0';ti++;next()},1700);
+}
+function done(){
+ setDots();
+ stage.innerHTML=`<div class="done"><img src="../../Walklasse/wal.jpg" alt="" style="width:130px;border-radius:50%;background:#fff;padding:6px">
+ <h2 style="font-size:clamp(40px,6vw,64px)">Geschafft!</h2>
+ <div class="stars" aria-label="${score} von 5 Sternen">${'★'.repeat(score)}<span style="opacity:.25">${'★'.repeat(5-score)}</span></div>
+ <p class="q">${score} von 5 Aufgaben beim ersten Versuch richtig.</p>
+ <div class="row"><button class="btn" id="again">Nochmal</button><button class="btn ghost" id="other">Andere Übung</button></div></div>`;
+ $('#again').onclick=()=>start(cur);$('#other').onclick=()=>show('menu');
+}
+
+/* Silbenteppich */
+function teppich(){
+ dots.innerHTML='';let big=false;
+ const cells=C.flatMap(c=>V.map(v=>c+v.toLowerCase()));
+ const draw=()=>{const g=stage.querySelector('.carpet');g.innerHTML=cells.map((s,i)=>`<button data-s="${s}" class="${i%2?'':''}"><span class="s ${Math.floor(i/5)%2?'l':'d'}">${big?s:s.toLowerCase()}</span></button>`).join('')};
+ stage.innerHTML=`<p class="q">Lest die Silben gemeinsam. Tippt auf eine Silbe, dann wird sie vorgelesen.</p>
+ <div class="carpet"></div>
+ <div class="row"><button class="btn" id="blitz">Blitzlesen</button><button class="btn ghost" id="case">Groß / klein</button><button class="btn ghost" id="vow">Nur Selbstlaute</button></div>
+ <button class="flash" id="flash" aria-live="polite"></button>`;
+ draw();
+ const g=stage.querySelector('.carpet');
+ g.onclick=e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));b.classList.add('hl');say(b.dataset.s)};
+ $('#case').onclick=()=>{big=!big;draw()};
+ $('#vow').onclick=()=>{const f=$('#flash');f.innerHTML=V.map((v,i)=>`<span class="s ${i%2?'l':'d'}">${big?v:v.toLowerCase()}</span>`).join(' ');f.dataset.s='a e i o u';f.style.fontSize='clamp(54px,9vw,100px)'};
+ let last='';
+ $('#blitz').onclick=()=>{let s;do{s=cells[Math.floor(Math.random()*cells.length)]}while(s===last);last=s;
+  const f=$('#flash');f.style.fontSize='';f.dataset.s=s;f.innerHTML=`<span class="s d">${big?s:s.toLowerCase()}</span>`;
+  g.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'))};
+ $('#flash').onclick=e=>{const s=e.currentTarget.dataset.s;if(s){say(s);g.querySelector(`[data-s="${s}"]`)?.classList.add('hl')}};
+}
+
+/* Silben bauen */
+function bauen(){
+ dots.innerHTML='';let c='M',v='A';
+ stage.innerHTML=`<p class="q">Wähle einen Mitlaut und einen Selbstlaut. Schieb sie zusammen und lies!</p>
+ <div class="builder">
+  <div class="col" id="cc">${C.map(x=>`<button data-c="${x}">${x}</button>`).join('')}</div>
+  <div class="res"><div class="big" id="syl"></div><button class="btn" id="hear">Anhören</button></div>
+  <div class="col v" id="vv">${V.map(x=>`<button data-v="${x}">${x.toLowerCase()}</button>`).join('')}</div>
+ </div>`;
+ const draw=()=>{
+  stage.querySelectorAll('#cc button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+  stage.querySelectorAll('#vv button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('#syl').innerHTML=`<span class="s d"><span class="c">${c}</span>${v.toLowerCase()}</span>`};
+ $('#cc').onclick=e=>{const b=e.target.closest('button');if(b){c=b.dataset.c;draw()}};
+ $('#vv').onclick=e=>{const b=e.target.closest('button');if(b){v=b.dataset.v;draw()}};
+ $('#hear').onclick=()=>say(c+v);
+ draw();
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#v-game').hidden)show('menu')});
+}
+</script>
+</body>
+</html>
