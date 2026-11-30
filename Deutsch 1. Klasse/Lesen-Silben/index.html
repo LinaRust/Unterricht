@@ -33,7 +33,7 @@ h1{font-size:clamp(36px,6vw,64px);line-height:1.05;text-align:center}
 .hello img{width:clamp(90px,13vw,130px);flex:none;border-radius:50%;background:#fff;padding:6px;mix-blend-mode:normal}
 .bubble{position:relative;background:var(--card);border-radius:24px;padding:14px 24px;font-size:clamp(24px,3.2vw,38px);box-shadow:0 6px 0 var(--sh);flex:1}
 .bubble::before{content:"";position:absolute;left:-13px;top:50%;margin-top:-13px;border:13px solid transparent;border-left:0;border-right-color:var(--card)}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:960px;margin:0 auto}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:860px;margin:0 auto}
 .mcard{background:var(--card);border:0;border-radius:24px;box-shadow:0 7px 0 var(--sh);padding:20px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
 .mcard:hover{transform:translateY(-3px)}.mcard:active{transform:translateY(3px);box-shadow:0 3px 0 var(--sh)}
 .mcard .prev{font-size:clamp(34px,4.6vw,48px);min-height:1.5em;display:flex;align-items:center;gap:8px}
@@ -90,7 +90,7 @@ h1{font-size:clamp(36px,6vw,64px);line-height:1.05;text-align:center}
 .stars{font-size:clamp(54px,9vw,90px);letter-spacing:.1em;color:var(--yel)}
 .foot{font-size:14px;opacity:.7;text-align:center;margin-top:14px}
 .back{display:block;width:max-content;max-width:100%;margin:22px auto 0;color:var(--ink);font-size:18px}
-@media(max-width:600px){.builder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.builder .res{grid-column:1/-1;order:-1}.col{flex-direction:row;flex-wrap:wrap;justify-content:center}.hello{flex-direction:column}.bubble::before{display:none}.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.menu{grid-template-columns:minmax(0,1fr)}.builder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.builder .res{grid-column:1/-1;order:-1}.col{flex-direction:row;flex-wrap:wrap;justify-content:center}.hello{flex-direction:column}.bubble::before{display:none}.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -128,20 +128,20 @@ const $=s=>document.querySelector(s);
 const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 /* Wörter: nur A M I O U L E S N */
 const W=[
- {w:'O-ma',e:'👵',x:['A-mo','O-so']},
- {w:'Ma-ma',e:'👩',x:['Ma-na','Mi-ma']},
- {w:'Na-se',e:'👃',x:['Sa-ne','Nu-se']},
- {w:'In-sel',e:'🏝️',x:['En-sel','In-sal']},
- {w:'La-ma',e:'🦙',x:['Ma-la','Li-ma']},
- {w:'Li-mo',e:'🥤',x:['Lo-mi','Li-mu']},
- {w:'Me-lo-ne',e:'🍉',x:['Mo-le-ne','Me-la-ne']},
- {w:'Son-ne',e:'☀️',x:['San-ne','Son-na']},
- {w:'Li-ne-al',e:'📏',x:['Le-ni-al','Li-na-el']},
- {w:'Li-mo-ne',e:'🍋',x:['Le-mo-ne','Li-mo-na']},
- {w:'A-na-nas',e:'🍍',x:['A-na-sam','A-ma-nas']},
- {w:'Nuss',e:'🌰',x:['Luss','Nuls']},
- {w:'Mann',e:'👨',x:['Nann','Mamm']},
- {w:'Lamm',e:'🐑',x:['Lemm','Mall']}];
+ {w:'O-ma',e:'👵'},
+ {w:'Ma-ma',e:'👩'},
+ {w:'Na-se',e:'👃'},
+ {w:'In-sel',e:'🏝️'},
+ {w:'La-ma',e:'🦙'},
+ {w:'Li-mo',e:'🥤'},
+ {w:'Me-lo-ne',e:'🍉'},
+ {w:'Son-ne',e:'☀️'},
+ {w:'Li-ne-al',e:'📏'},
+ {w:'Li-mo-ne',e:'🍋'},
+ {w:'A-na-nas',e:'🍍'},
+ {w:'Nuss',e:'🌰'},
+ {w:'Mann',e:'👨'},
+ {w:'Lamm',e:'🐑'}];
 const plain=w=>w.replace(/-/g,'');
 const syl=w=>'<span class="w">'+w.split('-').map((s,i)=>`<span class="s ${i%2?'l':'d'}">${s}</span>`).join('')+'</span>';
 const C=['M','L','S','N'],V=['A','E','I','O','U'];
@@ -154,8 +154,7 @@ const GAMES=[
  {id:'teppich',t:'Silbenteppich',d:'Silben lesen und anhören – auch als Blitzlesen',p:syl('ma')+' '+syl('lo')+' '+syl('su')},
  {id:'bauen',t:'Silben bauen',d:'Mitlaut und Selbstlaut zusammenschieben',p:'<span class="s d">M</span>+<span class="s l">a</span>'},
  {id:'bild',t:'Welches Bild passt?',d:'Lies das Wort und tippe auf das Bild',p:'👃 🦙 🍉'},
- {id:'wort',t:'Wörter bauen',d:'Setze die Silben in die richtige Reihenfolge',p:syl('Me-lo-ne')},
- {id:'genau',t:'Lies genau!',d:'Welches Wort gehört zum Bild?',p:'🦙 '+syl('La-ma')}];
+ {id:'wort',t:'Wörter bauen',d:'Setze die Silben in die richtige Reihenfolge',p:syl('Me-lo-ne')}];
 $('#menu').innerHTML=GAMES.map(g=>`<button class="mcard" data-g="${g.id}"><span class="prev">${g.p}</span><span class="t">${g.t}</span><span class="desc">${g.d}</span></button>`).join('');
 $('#menu').onclick=e=>{const b=e.target.closest('.mcard');if(b)start(b.dataset.g)};
 $('#home').onclick=()=>show('menu');
@@ -181,12 +180,6 @@ function next(){
   stage.innerHTML=`<p class="q">Lies das Wort. Welches Bild passt?</p><div class="big">${syl(t.w)}</div>
   <div class="pics">${opts.map(o=>`<button class="pic" data-w="${o.w}" aria-label="Bild ${opts.indexOf(o)+1}">${o.e}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
   stage.querySelector('.pics').onclick=e=>{const b=e.target.closest('.pic');if(b)check(b,b.dataset.w===t.w,t)};
- }
- if(cur==='genau'){
-  const opts=mix([t.w,...t.x]);
-  stage.innerHTML=`<div class="emoji" aria-hidden="true">${t.e}</div><p class="q">Welches Wort passt zum Bild? Lies genau!</p>
-  <div class="opts">${opts.map(o=>`<button class="opt" data-w="${o}">${syl(o)}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
-  stage.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(b)check(b,b.dataset.w===t.w,t)};
  }
  if(cur==='wort'){
   const parts=t.w.split('-');let pos=0;
