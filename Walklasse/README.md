@@ -1,6 +1,6 @@
 # Lernspiele für die Walklasse
 
-Startseite mit allen Lernspielen für die Walklasse, sortiert nach Mathe und Deutsch.
+Startseite mit allen Lernspielen für die Walklasse, sortiert nach Mathe und Deutsch und darunter in die Ordner Klasse 1 bis Klasse 4. Alle bisherigen Spiele liegen in Klasse 1. Neue Spiele bekommen in `index.html` die passende Klasse (`kl:2` usw.).
 
 | Bereich | Spiele |
 |---|---|

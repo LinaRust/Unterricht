@@ -63,6 +63,15 @@ h3{font-size:26px;line-height:1.15;margin:4px 0 6px}
 .body p{margin:0 0 16px;color:var(--soft)}
 .play{margin-top:auto;align-self:flex-start;background:var(--c);color:#fff;border-radius:999px;padding:8px 20px;font-weight:700}
 .other{display:inline-block;margin-top:18px;color:var(--soft);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;line-height:44px}
+.folders{display:flex;flex-wrap:wrap;gap:10px 12px;margin:0 0 22px;padding-top:14px}
+.folder{position:relative;border:2px solid var(--line);background:var(--card);border-radius:0 14px 14px 14px;min-height:56px;padding:8px 20px 8px 16px;display:inline-flex;align-items:center;gap:10px;font:800 21px/1 "Baloo 2",Nunito,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 light-dark(#c6e2f1,#06142a)}
+.folder::before{content:"";position:absolute;left:-2px;top:-14px;width:46%;height:14px;background:inherit;border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.folder svg{width:26px;height:22px;flex:none}
+.folder small{font:700 14px Nunito,sans-serif;opacity:.7}
+.folder[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 0 light-dark(#0002,#0006)}
+.folder[aria-selected=true]::before{border-color:var(--c)}
+@media(max-width:600px){.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.folder{font-size:18px;padding:8px 12px}}
+.folder:focus-visible{outline:4px solid #f5b83d;outline-offset:3px}
 .empty{grid-column:1/-1;background:var(--card);border:2px dashed var(--line);border-radius:22px;padding:28px;text-align:center;color:var(--soft)}
 footer{text-align:center;color:var(--soft);padding:48px 16px 40px;font-size:15px}
 footer svg{width:22px;height:14px;vertical-align:-2px;margin-right:4px}
@@ -84,12 +93,14 @@ footer svg{width:22px;height:14px;vertical-align:-2px;margin-right:4px}
 
 <section id="mathe" style="--c:var(--mathe)">
  <h2>Mathe</h2>
- <div class="grid" id="g-mathe"></div>
+ <div class="folders" role="tablist" aria-label="Mathe: Klasse wählen" id="f-mathe"></div>
+ <div class="grid" id="g-mathe" role="tabpanel"></div>
 </section>
 
 <section id="deutsch" style="--c:var(--deutsch)">
  <h2>Deutsch</h2>
- <div class="grid" id="g-deutsch"></div>
+ <div class="folders" role="tablist" aria-label="Deutsch: Klasse wählen" id="f-deutsch"></div>
+ <div class="grid" id="g-deutsch" role="tabpanel"></div>
 </section>
 </div>
 <footer><svg viewBox="0 0 22 14"><path d="M1 8c3-6 10-7 15-3l4-3-1 5 2 4-5-2c-5 4-12 3-15-1z" fill="#2f86d6"/></svg>Läuft im Browser · Tafel, Tablet, PC · ohne Anmeldung, ohne Werbung</footer>
@@ -108,17 +119,28 @@ const T={
 };
 const games={
  mathe:[
-  {t:'Die Schüttelbox',k:'Klasse 1 · Zerlegen',d:'Schüttle die Box, zähle die Perlen und finde heraus, wie viele unter dem Deckel liegen.',u:'https://schulelg.github.io/schuettelbox/',i:'box'},
-  {t:'Erkennen und Zerlegen',k:'Zahlen · Zerlegen',d:'Mengen mit der Kraft der 5 erkennen und Zahlen im Zahlenhaus zerlegen.',u:'https://mitlaeuferfotografie.github.io/erkennen_und_zerlegen/',i:'five'},
-  {t:'Die Zehner-Bande',k:'Zahlen · Zehner',d:'Mengen im Zahlenraum bis 10, 20 oder 100 erkennen.',u:'https://mitlaeuferfotografie.github.io/zehner-bande/',i:'tens'}],
+  {kl:1,t:'Die Schüttelbox',k:'Klasse 1 · Zerlegen',d:'Schüttle die Box, zähle die Perlen und finde heraus, wie viele unter dem Deckel liegen.',u:'https://schulelg.github.io/schuettelbox/',i:'box'},
+  {kl:1,t:'Erkennen und Zerlegen',k:'Zahlen · Zerlegen',d:'Mengen mit der Kraft der 5 erkennen und Zahlen im Zahlenhaus zerlegen.',u:'https://mitlaeuferfotografie.github.io/erkennen_und_zerlegen/',i:'five'},
+  {kl:1,t:'Die Zehner-Bande',k:'Zahlen · Zehner',d:'Mengen im Zahlenraum bis 10, 20 oder 100 erkennen.',u:'https://mitlaeuferfotografie.github.io/zehner-bande/',i:'tens'}],
  deutsch:[
-  {t:'Das N',k:'Klasse 1 · Buchstabe N',d:'Hörst du das N? Wo ist das N? Sechs Übungen mit Nino, der Nuss – je 5 Aufgaben.',u:'../Deutsch%201.%20Klasse/Buchstabe-N/uebung.html',i:'nn'},
-  {t:'Silben und Wörter lesen',k:'Klasse 1 · Lesen',d:'Silbenteppich, Silben bauen und Wörter lesen – nur mit A, M, I, O, U, L, E, S, N.',u:'../Deutsch%201.%20Klasse/Lesen-Silben/',i:'lesen'},
-  {t:'Silbenmonster',k:'Lesen · Silben',d:'Ein Spiel rund um Silben: Wörter in Silben zerlegen und zusammensetzen.',u:'https://mitlaeuferfotografie.github.io/silbenmonster/',i:'silben'},
-  {t:'Die Leuchter',k:'Klasse 1 · Vokale',d:'Finde mit Lumi die Leuchter, ordne Bilder zu und setze fehlende Leuchter ein.',u:'https://schulelg.github.io/leuchter/',i:'lumi'}]
+  {kl:1,t:'Das N',k:'Klasse 1 · Buchstabe N',d:'Hörst du das N? Wo ist das N? Sechs Übungen mit Nino, der Nuss – je 5 Aufgaben.',u:'../Deutsch%201.%20Klasse/Buchstabe-N/uebung.html',i:'nn'},
+  {kl:1,t:'Silben und Wörter lesen',k:'Klasse 1 · Lesen',d:'Silbenteppich, Silben bauen und Wörter lesen – nur mit A, M, I, O, U, L, E, S, N.',u:'../Deutsch%201.%20Klasse/Lesen-Silben/',i:'lesen'},
+  {kl:1,t:'Silbenmonster',k:'Lesen · Silben',d:'Ein Spiel rund um Silben: Wörter in Silben zerlegen und zusammensetzen.',u:'https://mitlaeuferfotografie.github.io/silbenmonster/',i:'silben'},
+  {kl:1,t:'Die Leuchter',k:'Klasse 1 · Vokale',d:'Finde mit Lumi die Leuchter, ordne Bilder zu und setze fehlende Leuchter ein.',u:'https://schulelg.github.io/leuchter/',i:'lumi'}]
+};
+/* Jede Übung gehört in einen Klassen-Ordner (kl). Ohne Angabe: Klasse 1. */
+const FOLDER='<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M2 4a2 2 0 0 1 2-2h6l3 3h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="currentColor" opacity=".9"/></svg>';
+const pick={};
+const render=key=>{
+ const kl=pick[key],list=games[key].filter(g=>(g.kl||1)===kl);
+ document.getElementById('f-'+key).innerHTML=[1,2,3,4].map(k=>{const n=games[key].filter(g=>(g.kl||1)===k).length;return `<button class="folder" role="tab" aria-selected="${k===kl}" data-k="${k}">${FOLDER}Klasse ${k} <small>${n}</small></button>`}).join('');
+ document.getElementById('g-'+key).innerHTML=list.length?list.map(g=>`<a class="card" href="${g.u}"${g.u.startsWith('http')?' target="_blank" rel="noopener"':''}><span class="thumb">${T[g.i]}</span><span class="body"><span class="tag">${g.k}</span><h3>${g.t}</h3><p>${g.d}</p><span class="play">Spielen ▶</span></span></a>`).join(''):'<p class="empty">In diesem Ordner ist noch nichts abgelegt.</p>';
 };
 for(const key in games){
- document.getElementById('g-'+key).innerHTML=games[key].map(g=>`<a class="card" href="${g.u}"${g.u.startsWith('http')?' target="_blank" rel="noopener"':''}><span class="thumb">${T[g.i]}</span><span class="body"><span class="tag">${g.k}</span><h3>${g.t}</h3><p>${g.d}</p><span class="play">Spielen ▶</span></span></a>`).join('');
+ let k=1;try{k=+localStorage.getItem('walklasse-ordner-'+key)||1}catch(e){}
+ pick[key]=[1,2,3,4].includes(k)?k:1;render(key);
+ document.getElementById('f-'+key).addEventListener('click',e=>{const b=e.target.closest('.folder');if(!b)return;pick[key]=+b.dataset.k;
+  try{localStorage.setItem('walklasse-ordner-'+key,b.dataset.k)}catch(e){}render(key);document.querySelector('#f-'+key+' [data-k="'+b.dataset.k+'"]').focus()});
 }
 }
 </script>
