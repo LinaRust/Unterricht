@@ -8,3 +8,12 @@ Startseite mit allen Lernspielen für die Walklasse, sortiert nach Mathe und Deu
 | Deutsch | Das N (Übungen aus `Deutsch 1. Klasse/Buchstabe-N/uebung.html`), Silbenmonster, Die Leuchter |
 
 Die Seite ist eine einzelne HTML-Datei mit dem Walbild `wal.jpg`. Sie läuft im Browser, auch am Whiteboard oder auf Tablets.
+
+## Einführungen und Übungen für die Walklasse
+
+Zweite Seite `einfuehrungen.html` im selben Aufbau, für Einführungen und Übungen an der Tafel. Beide Seiten sind untereinander verlinkt.
+
+| Bereich | Inhalt |
+|---|---|
+| Mathe | noch leer |
+| Deutsch | Einführung zum N (`Deutsch 1. Klasse/Buchstabe-N/index.html`), Die Leuchter an der Tafel (schulelg.github.io/tafel/leuchter) |
