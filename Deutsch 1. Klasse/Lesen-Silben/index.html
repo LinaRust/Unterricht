@@ -148,7 +148,13 @@ const C=['M','L','S','N'],V=['A','E','I','O','U'];
 /* Sprachausgabe */
 let voice=null;const pick=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))||null}catch(e){}};
 try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+const LV='aeiouäöü',LL={a:'ah',e:'eh',i:'ie',o:'oh',u:'uh',ä:'äh',ö:'öh',ü:'üh'},LW=['an','in','un','am','im','um','es','ab','ob','zu','du','da','so','wo','ja','ei','au'];
+/* Laut statt Buchstabenname: n → nnnn, ne → neh, al → all */
+const laut=t=>t.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>{const l=w.toLowerCase();
+ if(l.length===1)return LV.includes(l)?LL[l]:l.repeat(4);
+ if(l.length===2&&!LW.includes(l)){if(!LV.includes(l[0])&&LV.includes(l[1]))return l[0]+LL[l[1]];if(LV.includes(l[0])&&!LV.includes(l[1]))return l+l[1]}
+ return w});
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(laut(t));u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
 
 const GAMES=[
  {id:'teppich',t:'Silbenteppich',d:'Silben lesen und anhören – auch als Blitzlesen',p:syl('ma')+' '+syl('lo')+' '+syl('su')},
@@ -189,7 +195,7 @@ function next(){
   <div class="tiles">${order.map(i=>`<button class="tile" data-i="${i}">${parts[i]}</button>`).join('')}</div><p class="fb" id="fb"></p>`;
   const slots=stage.querySelectorAll('.slot');
   stage.querySelector('.tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;
-   if(+b.dataset.i===pos){say(parts[pos]);slots[pos].innerHTML=`<span class="s ${pos%2?'l':'d'}">${parts[pos]}</span>`;b.disabled=true;pos++;
+   if(+b.dataset.i===pos){say(parts.slice(0,pos+1).join(''));slots[pos].innerHTML=`<span class="s ${pos%2?'l':'d'}">${parts[pos]}</span>`;b.disabled=true;pos++;
     if(pos===parts.length){slots.forEach(s=>s.classList.add('ok'));win(t)}}
    else{firstTry=false;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};
  }
