@@ -142,7 +142,13 @@ const SYL={Nase:'Na-se',Note:'No-te',Nudeln:'Nu-deln',Nadel:'Na-del',Sonne:'Son-
 Insel:'In-sel',Melone:'Me-lo-ne',Pinsel:'Pin-sel',Zitrone:'Zi-tro-ne',Dino:'Di-no',Delfin:'Del-fin'};
 let voice=null;const pv=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))||null}catch(e){}};
 try{pv();speechSynthesis.onvoiceschanged=pv}catch(e){}
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+const LV='aeiouäöü',LL={a:'ah',e:'eh',i:'ie',o:'oh',u:'uh',ä:'äh',ö:'öh',ü:'üh'},LW=['an','in','un','am','im','um','es','ab','ob','zu','du','da','so','wo','ja','ei','au'];
+/* Laut statt Buchstabenname: n → nnnn, ne → neh, al → all */
+const laut=t=>t.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>{const l=w.toLowerCase();
+ if(l.length===1)return LV.includes(l)?LL[l]:l.repeat(4);
+ if(l.length===2&&!LW.includes(l)){if(!LV.includes(l[0])&&LV.includes(l[1]))return l[0]+LL[l[1]];if(LV.includes(l[0])&&!LV.includes(l[1]))return l+l[1]}
+ return w});
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(laut(t));u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
 const pic=w=>`<button class="pic" data-say="${w}" aria-label="${w} anhören">${E[w]}<span class="spk"><svg><use href="#spk"/></svg></span></button>`;
 const word=(w,tap)=>'<div class="word">'+(SYL[w]||w).split('-').map(s=>'<span class="syl">'+[...s].map(c=>tap?`<button class="ch" data-c="${c}">${c}</button>`:`<span class="ch">${c}</span>`).join('')+'</span>').join('')+'</div>';
 const bad=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no','wrong');setTimeout(()=>el.classList.remove('wrong'),700);miss=true};
@@ -172,7 +178,7 @@ const G={
   pool:['Nase','Melone','Ananas','Banane','Sonne','Pinsel','Zitrone','Note','Nudeln','Panda','Insel','Delfin'],
   draw:w=>{const parts=SYL[w].split('-');let k=0;
    return{html:pic(w)+`<div class="slots">${parts.map(()=>'<span class="slot">&nbsp;</span>').join('')}</div><div class="choices">${mix(parts.map((s,i)=>[s,i])).map(([s])=>`<button class="big" data-s="${s}">${s}</button>`).join('')}</div>`,
-   click:b=>{if(!b.dataset.s||b.disabled)return;if(b.dataset.s===parts[k]){b.disabled=true;b.style.opacity=.3;document.querySelectorAll('.slot')[k].textContent=b.dataset.s;say(b.dataset.s);
+   click:b=>{if(!b.dataset.s||b.disabled)return;if(b.dataset.s===parts[k]){b.disabled=true;b.style.opacity=.3;document.querySelectorAll('.slot')[k].textContent=b.dataset.s;say(parts.slice(0,k+1).join(''));
      if(++k===parts.length){setTimeout(()=>say(w),650);solved()}}else bad(b)},speak:w}}},
  lesen:{t:'Lies genau',prev:'<span>🍍</span><span class="bx" style="background:var(--ok);border-color:var(--ok);color:#fff">✓</span>',task:'Welcher Satz passt zum Bild?',
   pool:[['🍍','Nina mag Ananas.','Nina mag Nasen.'],['👃','Nils malt eine Nase.','Nils malt eine Dose.'],['🌰','Das ist eine Nuss.','Das ist ein Nest.'],

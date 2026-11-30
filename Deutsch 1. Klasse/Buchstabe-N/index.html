@@ -274,7 +274,13 @@ const syl=t=>t.split(' ').map(w=>'<span class="w">'+w.split('-').map((s,i)=>`<sp
 const pic=(w,cls='')=>`<button class="pic ${cls}" data-say="${w}" aria-label="${w} anhören">${W[w][0]}</button>`;
 let voice=null;const pickVoice=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))||null}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+const LV='aeiouäöü',LL={a:'ah',e:'eh',i:'ie',o:'oh',u:'uh',ä:'äh',ö:'öh',ü:'üh'},LW=['an','in','un','am','im','um','es','ab','ob','zu','du','da','so','wo','ja','ei','au'];
+/* Laut statt Buchstabenname: n → nnnn, ne → neh, al → all */
+const laut=t=>t.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>{const l=w.toLowerCase();
+ if(l.length===1)return LV.includes(l)?LL[l]:l.repeat(4);
+ if(l.length===2&&!LW.includes(l)){if(!LV.includes(l[0])&&LV.includes(l[1]))return l[0]+LL[l[1]];if(LV.includes(l[0])&&!LV.includes(l[1]))return l+l[1]}
+ return w});
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(laut(t));u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
 let stars=0;
 const win=el=>{stars++;$('#stars').textContent=stars;el.classList.add('ok')};
 const bad=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600)};
