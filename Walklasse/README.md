@@ -16,4 +16,4 @@ Zweite Seite `einfuehrungen.html` im selben Aufbau, für Einführungen und Übun
 | Bereich | Inhalt |
 |---|---|
 | Mathe | Wer wohnt im Haus? (schulelg.github.io/tafel/wer-wohnt-im-haus) |
-| Deutsch | Einführung zum N (`Deutsch 1. Klasse/Buchstabe-N/index.html`), Die Leuchter an der Tafel (schulelg.github.io/tafel/leuchter) |
+| Deutsch | Einführung zum N (`Deutsch 1. Klasse/Buchstabe-N/index.html`), Einführung zum W (`Deutsch 1. Klasse/Buchstabe-W/index.html`), Die Leuchter an der Tafel (schulelg.github.io/tafel/leuchter) |
