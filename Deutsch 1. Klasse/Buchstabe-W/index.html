@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das W · Einführung – Walklasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Grundschrift";src:url(../../Walklasse/Grundschrift.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;
+--font:"Grundschrift",Andika,"Comic Sans MS",system-ui,sans-serif;
+--bg:light-dark(#e3f3fb,#0b2340);--ink:light-dark(#10305a,#e8f3fc);--soft:light-dark(#3b5878,#b6cde3);
+--card:light-dark(#fff,#13355c);--tint:light-dark(#d6ecf8,#16406b);--line:light-dark(#b9d9ec,#2a5585);
+--sea:#2f6fc4;--sea-dark:#1c4f9c;--yel:light-dark(#fff1a1,#4a4220);
+--sd:light-dark(#10305a,#f2f7f9);--sl:light-dark(#3f93c4,#8fcdf0);--ok:#2b9a57;--no:#e0533f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--font);overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible{outline:4px solid #f5b83d;outline-offset:2px}
+h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+
+/* Kopfband mit Wal */
+.top{background:linear-gradient(90deg,var(--tint),var(--bg));padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.wal{width:clamp(78px,11vw,120px);aspect-ratio:1;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(circle at 35% 30%,#fff 0 58%,#eaf6fd 78%,#cfe8f6);box-shadow:0 6px 16px #10305a22}
+.wal img{width:82%;height:auto;mix-blend-mode:multiply;margin-top:6%}
+.nn{font:700 clamp(50px,7.5vw,80px)/1 var(--font);color:var(--sea);letter-spacing:4px}
+.top h1{font-size:clamp(26px,3.6vw,38px)}.top p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.tabs{display:flex;gap:8px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.tab{border:2px solid var(--sea);background:var(--card);border-radius:14px;padding:8px 18px;font-weight:700;min-height:52px}
+.tab[aria-selected=true]{background:var(--sea);color:#fff}
+.stars{display:flex;align-items:center;gap:6px;font-weight:700;font-size:21px;padding:6px 14px;background:var(--yel);border-radius:14px;min-height:52px}
+.stars svg{width:26px;height:26px}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 60px}
+
+/* Wal-Lob */
+.lob{position:fixed;right:14px;bottom:14px;display:flex;align-items:flex-end;gap:8px;pointer-events:none;z-index:9;transform:translateY(140%);transition:transform .35s}
+.lob.on{transform:none}
+.lob .wal{width:96px}
+.lob .bubble{background:var(--card);border:3px solid var(--sea);border-radius:20px 20px 4px 20px;padding:10px 16px;font-weight:700;font-size:21px;max-width:230px}
+
+/* Silben */
+.w{white-space:nowrap}.s.d{color:var(--sd)}.s.l{color:var(--sl)}
+.arc .s{display:inline-block;border-bottom:2.5px solid var(--line);border-radius:0 0 50% 50%/0 0 12px 12px;padding:0 2px 5px;margin:0 1px}
+
+/* Folien */
+.deckbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.nav{width:54px;height:54px;border-radius:50%;border:2px solid var(--sea);background:var(--card);font-size:26px;line-height:1}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots button{width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.dots button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:24px;background:var(--card);box-shadow:0 6px 24px #10305a1a;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(18px,3.5vw,44px);min-height:min(76vh,620px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:center}
+.slide h2{font-size:clamp(30px,4.4vw,48px);color:var(--sea);margin-bottom:12px}
+.slide p,.slide li{font-size:clamp(19px,2vw,24px)}
+.slide ol{padding-left:1.3em;margin:8px 0}
+.tip{background:var(--yel);border-radius:16px;padding:12px 16px;margin-top:12px}
+.big{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px}
+.cover{width:clamp(110px,15vw,170px);aspect-ratio:3/4;border-radius:20px;border:0;background:var(--sea);color:#fff;font-weight:700;font-size:54px;display:grid;place-items:center;box-shadow:0 6px 0 var(--sea-dark)}
+.cover.open{background:var(--tint);color:var(--ink);font-size:clamp(54px,7vw,84px);box-shadow:none}
+.cover small{display:block;font-weight:700;font-size:clamp(20px,2.2vw,28px)}
+.reveal{font-weight:700;font-size:clamp(90px,14vw,170px);line-height:1;color:var(--sea);text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.stroke{fill:none;stroke:var(--sea);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.play .s1{animation:draw 2.4s .2s ease-in-out forwards}.play .s2{animation:draw 2s 2.8s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wave{fill:none;stroke:var(--sl);stroke-width:6;stroke-linecap:round;animation:pulse 1.6s infinite}
+.wave:nth-of-type(2){animation-delay:.25s}.wave:nth-of-type(3){animation-delay:.5s}
+@keyframes pulse{0%,100%{opacity:.15}50%{opacity:1}}
+.pad{position:relative;aspect-ratio:2/1;background:var(--yel);border-radius:18px;touch-action:none}
+.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.game{background:var(--tint);border-radius:22px;padding:20px;text-align:center}
+.game .emo{font-size:clamp(80px,12vw,130px);line-height:1.1;min-height:1.1em}
+.game .ans{font-weight:700;font-size:clamp(24px,3vw,34px);min-height:1.4em}
+.carpet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.carpet button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;font-size:clamp(22px,2.8vw,32px);min-height:56px}
+.carpet .wide{grid-column:span 5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.carpet .wide button{padding:8px 16px}
+
+/* Aufgaben */
+.task{background:var(--card);border-radius:22px;padding:clamp(16px,2.5vw,28px);margin-bottom:22px;box-shadow:0 4px 18px #10305a14}
+.thead{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.num{width:46px;height:46px;border-radius:12px;background:var(--sea);color:#fff;font-weight:700;font-size:25px;display:grid;place-items:center;flex:none}
+.thead h3{font-size:clamp(21px,2.4vw,27px)}.thead p{margin:2px 0 0;font-size:16px;color:var(--soft)}
+.thead .btn{margin-left:auto;font-size:16px;padding:8px 14px}
+.btn{border:0;background:var(--sea);color:#fff;border-radius:14px;padding:12px 20px;font-weight:700;min-height:52px}
+.btn.ghost{background:var(--tint);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--tint);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;border:3px solid transparent}
+.card.ok{border-color:var(--ok)}
+.pic{border:0;background:var(--card);border-radius:14px;width:100%;aspect-ratio:4/3;font-size:60px;display:grid;place-items:center;position:relative}
+.pic::after{content:"🔊";position:absolute;right:6px;bottom:4px;font-size:16px;opacity:.7}
+.pic.mute::after{display:none}
+.yn{display:flex;gap:8px;width:100%}.yn button,.pos button,.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:52px;font-size:20px}
+.pos{display:flex;width:100%}.pos button{border-radius:0;font-weight:700;font-size:26px}.pos button:first-child{border-radius:12px 0 0 12px}.pos button:last-child{border-radius:0 12px 12px 0}
+.pos button+button{border-left:0}
+.legend{display:flex;gap:16px;font-size:16px;flex-wrap:wrap;margin:-6px 0 12px}
+.opts{display:flex;flex-direction:column;gap:6px;width:100%}
+.opt{font-weight:700;font-size:22px;letter-spacing:4px}
+.v{display:inline-block;border-bottom:2.5px solid var(--line);border-radius:0 0 50% 50%/0 0 12px 12px;padding:0 6px 4px;margin:0 2px;color:var(--sl)}
+.sel{background:var(--ok)!important;color:#fff;border-color:var(--ok)!important}
+.no{animation:shake .4s}.no:not(.card){background:light-dark(#fde3df,#5a2620)!important}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.build{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:center}
+.slots{display:flex;gap:6px;min-height:68px;flex-wrap:wrap;font-size:clamp(30px,4vw,44px)}
+.slot{min-width:80px;border-bottom:3px dashed var(--line);text-align:center;padding:0 6px}
+.sylb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sylb button{border:2px solid var(--sea);background:var(--card);border-radius:14px;padding:6px 20px;font-weight:700;font-size:30px;min-height:56px}
+.sylb button:disabled{opacity:.25}
+.prog{display:flex;gap:6px;margin-top:12px}.prog i{width:14px;height:14px;border-radius:50%;background:var(--line)}.prog i.on{background:var(--ok)}
+.read{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.rcard{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;background:var(--tint);border-radius:18px;padding:10px;border:3px solid transparent}
+.rcard.ok{border-color:var(--ok)}.rcard .pic{font-size:52px;aspect-ratio:1}
+.sent{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;font-size:21px;padding:4px 0;min-height:48px}
+.sent .box{width:32px;height:32px;border:2.5px solid var(--line);border-radius:8px;flex:none;display:grid;place-items:center;font-weight:700;background:var(--card)}
+.sent.sel{background:none!important;color:inherit}.sent.sel .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.sent.no{background:none!important}.sent.no .box{border-color:var(--no)}
+.hunt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:640px}
+.hunt button{aspect-ratio:1;border:2px solid var(--line);background:var(--card);border-radius:12px;font-weight:700;font-size:clamp(22px,4vw,34px)}
+.count{font-weight:700;margin-left:6px}
+.done{font-weight:700;font-size:22px;color:var(--ok);margin-top:12px;min-height:1.4em}
+.foot{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+details{margin-top:30px;background:var(--card);border-radius:18px;padding:14px 20px;font-size:17px}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.things{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.thing{border:0;background:var(--tint);border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:110px}
+.thing .e{font-size:clamp(44px,5.5vw,64px);line-height:1.1}
+.thing .t{font-size:clamp(17px,1.8vw,22px);font-weight:700;min-height:1.6em;visibility:hidden}
+.thing.open .t{visibility:visible}.thing.open{outline:3px solid var(--sea)}
+.reveal small{display:block;font-size:clamp(22px,2.6vw,30px);color:var(--ink);margin-top:8px}
+@media(max-width:600px){.things{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qrbox{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--tint);border-radius:24px;padding:clamp(14px,2.5vw,26px)}
+.qr{width:min(340px,70vw,52vh);height:auto;border-radius:12px;display:block}
+.qrbox span{font-weight:700;font-size:clamp(20px,2.4vw,26px)}
+.stumm .pic::after,.stumm .vl{display:none!important}
+@media(max-width:760px){.slide{grid-template-columns:minmax(0,1fr)}.build{grid-template-columns:minmax(0,1fr)}.tabs{margin-left:0}.lob .bubble{font-size:18px}}
+@media(max-width:600px){.hunt{grid-template-columns:repeat(6,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stroke{stroke-dashoffset:0}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wal"><img src="../../Walklasse/wal.jpg" alt="Dori, unser Wal"></div>
+  <div class="nn">Ww</div>
+  <div><h1>Der Buchstabe W</h1><p>Einführung zu den Fibelseiten Ww · Walklasse</p></div>
+  <nav class="tabs"><a class="tab" href="../../Walklasse/einfuehrungen.html" style="color:var(--sea);text-decoration:none;display:inline-flex;align-items:center">← Alle Einführungen</a></nav>
+</header>
+
+<main>
+<section id="v-einfuehrung">
+  <div class="deckbar">
+    <button class="nav" id="prev" aria-label="Vorherige Folie">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav" id="next" aria-label="Nächste Folie">›</button>
+  </div>
+  <div class="deck" id="deck">
+    <!-- 1 -->
+    <div class="slide">
+      <div>
+        <h2>Was seht ihr?</h2>
+        <p>Schaut euch die Bilder an. Was ist das? Sprecht die Wörter laut und langsam. Tippt auf ein Bild, dann erscheint das Wort.</p>
+        <p><b>Was hört ihr bei allen Wörtern ganz am Anfang?</b></p>
+        <div class="row"><button class="btn" id="solve1">Auflösen</button><button class="btn ghost" id="all1">Alle Wörter zeigen</button></div>
+        <div class="tip"><b>Tipp:</b> Das erste Wort langsam dehnen: „Wwwww-al“.</div>
+      </div>
+      <div>
+        <div class="things" id="things"></div>
+        <div class="reveal" id="rev1" hidden style="font-size:clamp(60px,8vw,96px);margin-top:10px">W w <small>W wie Wal – wie Dori!</small></div>
+      </div>
+    </div>
+    <!-- 2 -->
+    <div class="slide">
+      <div>
+        <h2>So klingt das W</h2>
+        <ol>
+          <li>Die oberen Zähne liegen leicht auf der Unterlippe.</li>
+          <li>Die Luft strömt heraus, und die Stimme brummt mit: wwwww …</li>
+          <li>Es klingt wie der Wind!</li>
+        </ol>
+        <div class="tip"><b>Forscher-Auftrag:</b> Legt eine Hand an den Hals und sagt „wwww“. Spürt ihr das Brummen?</div>
+        <div class="tip" style="background:var(--tint)"><b>Lautgebärde:</b> Bewegt die Hand wie eine Welle.</div>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 400 300" aria-label="Wind und Wellen">
+          <circle cx="150" cy="150" r="118" fill="var(--tint)"/>
+          <text x="150" y="190" font-size="130" text-anchor="middle">🌬️</text>
+          <path class="wave" d="M268 110 Q290 150 268 190"/>
+          <path class="wave" d="M298 90 Q330 150 298 210"/>
+          <path class="wave" d="M328 70 Q370 150 328 230"/>
+          <text x="150" y="292" text-anchor="middle" font-family="Grundschrift,Andika" font-weight="700" font-size="34" fill="var(--sea)">wwwwwww</text>
+        </svg>
+      </div>
+    </div>
+    <!-- 3 -->
+    <div class="slide">
+      <div>
+        <h2>So sieht das W aus</h2>
+        <p><b>Großes W:</b> schräg runter – hoch – runter – hoch.</p>
+        <p><b>Kleines w:</b> genauso, nur klein – zwischen Mittellinie und Grundlinie.</p>
+        <div class="row"><button class="btn" id="replay">Nochmal zeigen</button></div>
+        <div class="tip"><b>Suchauftrag:</b> Das W sieht aus wie Wellen. Wo findet ihr ein W im Klassenzimmer?</div>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 400 200" id="ani" class="play" aria-label="Schreibweise von W und w in Grundschrift">
+          <rect x="0" y="0" width="400" height="200" rx="18" fill="var(--yel)"/>
+          <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="72" y2="72"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
+          <g fill="var(--line)" opacity=".8"><path d="M54.1 29.9H54.5Q62.7 29.9 62.8 35.7Q67.1 48.4 73.0 77.5L78.1 98.3Q80.0 107.7 81.2 107.7Q81.8 107.7 84.4 100.3L92.3 75.2L96.6 59.8Q97.6 57.0 100.4 46.1Q104.6 30.1 107.5 30.3Q115.8 30.3 115.8 38.6Q121.3 69.1 130.7 104.2Q133.0 110.1 134.7 110.1Q137.0 110.1 140.5 96.7Q142.0 94.3 148.8 70.0Q153.1 57.2 155.8 45.6Q160.8 31.6 161.8 30.3Q162.8 29.7 164.7 29.7Q165.8 29.7 167.2 29.9Q168.4 29.9 169.6 32.3L162.2 56.7L144.5 112.8Q140.4 129.7 136.2 129.7H135.8Q128.8 129.7 125.4 114.7Q119.3 98.1 111.1 57.8Q110.2 53.2 108.6 53.0L108.3 53.2Q105.6 59.7 93.8 99.0L90.7 108.9L84.4 127.8Q82.7 130.5 78.9 130.5Q73.3 128.9 73.3 117.2Q68.3 91.8 64.4 76.7L58.4 50.0L52.9 32.7Q52.9 32.4 52.9 32.1Q52.9 30.7 54.1 29.9Z"/><path d="M234.6 72.5Q243.0 72.5 243.0 82.6Q245.3 89.5 248.6 106.4L249.8 111.4L250.6 112.5Q251.3 113.8 255.1 104.8L263.9 85.5L267.8 74.8Q268.7 72.9 269.7 72.9Q273.9 72.9 275.6 78.2Q281.3 96.5 289.8 114.5Q290.9 115.6 291.4 115.3Q294.7 112.8 301.2 93.5Q301.7 92.8 306.3 81.8Q308.8 73.3 312.4 73.3Q318.2 74.3 318.2 78.5V78.7Q316.0 80.8 303.9 112.5Q296.0 131.4 293.0 131.4H292.6Q288.2 131.4 282.1 116.9L271.6 92.3Q271.0 91.1 270.4 91.9L262.3 110.0Q257.1 126.1 251.1 131.0H250.6Q244.2 131.0 242.3 116.9L232.5 75.0V74.5Z"/></g>
+          <path class="stroke s1" pathLength="1" d="M56 32 L80 127 L108 33 L135 127 L165 32"/>
+          <path class="stroke s2" pathLength="1" d="M235 75 L248 128 L270 76 L292 128 L313 77"/>
+          <circle cx="56" cy="32" r="8" fill="var(--no)"/><circle cx="235" cy="75" r="8" fill="var(--no)"/>
+        </svg>
+      </div>
+    </div>
+    <!-- 4 -->
+    <div class="slide">
+      <div>
+        <h2>Jetzt schreibst du!</h2>
+        <ol>
+          <li>Schreibt das W groß in die Luft.</li>
+          <li>Schreibt es eurem Nachbarkind auf den Rücken.</li>
+          <li>Spurt es hier mit dem Finger nach.</li>
+        </ol>
+        <div class="row"><button class="btn" id="clear">Löschen</button></div>
+      </div>
+      <div class="pad">
+        <svg viewBox="0 0 400 200" aria-hidden="true">
+          <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="72" y2="72"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
+          <g fill="var(--sl)" opacity=".3"><path d="M54.1 29.9H54.5Q62.7 29.9 62.8 35.7Q67.1 48.4 73.0 77.5L78.1 98.3Q80.0 107.7 81.2 107.7Q81.8 107.7 84.4 100.3L92.3 75.2L96.6 59.8Q97.6 57.0 100.4 46.1Q104.6 30.1 107.5 30.3Q115.8 30.3 115.8 38.6Q121.3 69.1 130.7 104.2Q133.0 110.1 134.7 110.1Q137.0 110.1 140.5 96.7Q142.0 94.3 148.8 70.0Q153.1 57.2 155.8 45.6Q160.8 31.6 161.8 30.3Q162.8 29.7 164.7 29.7Q165.8 29.7 167.2 29.9Q168.4 29.9 169.6 32.3L162.2 56.7L144.5 112.8Q140.4 129.7 136.2 129.7H135.8Q128.8 129.7 125.4 114.7Q119.3 98.1 111.1 57.8Q110.2 53.2 108.6 53.0L108.3 53.2Q105.6 59.7 93.8 99.0L90.7 108.9L84.4 127.8Q82.7 130.5 78.9 130.5Q73.3 128.9 73.3 117.2Q68.3 91.8 64.4 76.7L58.4 50.0L52.9 32.7Q52.9 32.4 52.9 32.1Q52.9 30.7 54.1 29.9Z"/><path d="M234.6 72.5Q243.0 72.5 243.0 82.6Q245.3 89.5 248.6 106.4L249.8 111.4L250.6 112.5Q251.3 113.8 255.1 104.8L263.9 85.5L267.8 74.8Q268.7 72.9 269.7 72.9Q273.9 72.9 275.6 78.2Q281.3 96.5 289.8 114.5Q290.9 115.6 291.4 115.3Q294.7 112.8 301.2 93.5Q301.7 92.8 306.3 81.8Q308.8 73.3 312.4 73.3Q318.2 74.3 318.2 78.5V78.7Q316.0 80.8 303.9 112.5Q296.0 131.4 293.0 131.4H292.6Q288.2 131.4 282.1 116.9L271.6 92.3Q271.0 91.1 270.4 91.9L262.3 110.0Q257.1 126.1 251.1 131.0H250.6Q244.2 131.0 242.3 116.9L232.5 75.0V74.5Z"/></g>
+          <g fill="none" stroke="var(--sl)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"><path d="M56 32 L80 127 L108 33 L135 127 L165 32"/><path d="M235 75 L248 128 L270 76 L292 128 L313 77"/></g>
+          <circle cx="56" cy="32" r="7" fill="var(--no)"/><circle cx="235" cy="75" r="7" fill="var(--no)"/>
+        </svg>
+        <canvas id="cv" aria-label="Schreibfläche"></canvas>
+      </div>
+    </div>
+    <!-- 5 -->
+    <div class="slide">
+      <div>
+        <h2>Das Wellen-Spiel</h2>
+        <p id="g-txt">Hört euch das Wort an. Wenn ihr ein <b>W</b> hört, macht ihr mit der Hand eine Welle. Kein W? Dann Hände in den Schoß!</p>
+        <div class="row">
+          <button class="btn" id="g-hear">Wort hören</button>
+          <button class="btn ghost" id="g-show">Auflösen</button>
+          <button class="btn ghost" id="g-next">Nächstes Wort</button>
+        </div>
+        <div class="tip"><b>Achtung:</b> Manchmal versteckt sich das W in der Mitte – hört genau hin!</div>
+      </div>
+      <div class="game">
+        <div class="emo" id="g-emo">❓</div>
+        <div class="ans" id="g-ans">&nbsp;</div>
+      </div>
+    </div>
+    <!-- 6 -->
+    <div class="slide">
+      <div>
+        <h2>Wir lesen mit W</h2>
+        <p id="c-txt">Lest die Silben gemeinsam. Tippt auf eine Silbe oder ein Wort, dann wird es vorgelesen.</p>
+        <div class="tip"><b>Merke:</b> In jeder Silbe ist ein Leuchter – a, e, i, o, u.</div>
+      </div>
+      <div class="carpet" id="carpet"></div>
+    </div>
+  </div>
+  <p class="foot">Am Smartboard mit den Pfeiltasten blättern.<span class="vl"> Bilder mit 🔊 werden vorgelesen.</span></p>
+</section>
+
+<details><summary>Für Lehrkräfte</summary>
+    <p><b>Ziel:</b> Die Kinder hören das W heraus (auch in der Wortmitte), kennen die Lautbildung, schreiben W und w in Grundschrift und lesen erste Silben und Wörter mit W.</p>
+    <p><b>Einstieg:</b> Die Bilder auf Folie 1 sind zum gemeinsamen Besprechen gedacht. Die Kinder benennen die Dinge, sprechen die Wörter gedehnt und entdecken den gemeinsamen Anfangslaut. Erst danach „Auflösen“. Bitte mit den Bildern der Ww-Seiten in Flex und Flora 1 abgleichen und bei Bedarf austauschen.</p>
+    <p><b>Ablauf:</b> Einführung gemeinsam am Smartboard (Folien 1–6). Die Aufgaben steigen von Hören über Schreiben bis Lesen an.</p>
+    <p><b>Ideen danach:</b> W-Sammelplakat, Wellen-Spiel mit eigenen Wörtern der Kinder, W mit Wolle legen, Dori ein W-Wort mitbringen lassen.</p>
+  </details>
+<p class="foot">Eigenes Begleitmaterial, kein Verlagsmaterial.<br>Schrift: Grundschrift © 2011 Grundschulverband e.V. und Wissenschaftliche Einrichtung der Laborschule Bielefeld.</p>
+
+</main>
+
+<div class="lob" id="lob" aria-live="polite"><div class="bubble" id="lobtxt">Super!</div><div class="wal"><img src="../../Walklasse/wal.jpg" alt=""></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const W={Wal:['🐳','Wal'],Wolke:['☁️','Wol-ke'],Wurm:['🪱','Wurm'],Wolf:['🐺','Wolf'],Würfel:['🎲','Wür-fel'],Wecker:['⏰','We-cker'],Wurst:['🌭','Wurst'],
+Wald:['🌲','Wald'],Löwe:['🦁','Lö-we'],Schwein:['🐷','Schwein'],Kiwi:['🥝','Ki-wi'],
+Maus:['🐭','Maus'],Sofa:['🛋️','So-fa'],Igel:['🦔','I-gel'],Apfel:['🍎','Ap-fel'],Auto:['🚗','Au-to'],Fisch:['🐟','Fisch'],Lama:['🦙','La-ma'],Rose:['🌹','Ro-se'],Eis:['🍦','Eis']};
+const syl=t=>t.split(' ').map(w=>'<span class="w">'+w.split('-').map((s,i)=>`<span class="s ${i%2?'l':'d'}">${s}</span>`).join('')+'</span>').join(' ');
+const pic=(w,cls='')=>`<button class="pic ${cls}" data-say="${w}" aria-label="${w} anhören">${W[w][0]}</button>`;
+
+let voice=null;const pickVoice=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const LV='aeiouäöü',LL={a:'ah',e:'eh',i:'ie',o:'oh',u:'uh',ä:'äh',ö:'öh',ü:'üh'},LW=['an','in','un','am','im','um','es','ab','ob','zu','du','da','so','wo','ja','ei','au'];
+/* Laut statt Buchstabenname: n → nnnn, ne → neh, al → all */
+const laut=t=>t.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>{const l=w.toLowerCase();
+ if(l.length===1)return LV.includes(l)?LL[l]:l.repeat(4);
+ if(l.length===2&&!LW.includes(l)){if(!LV.includes(l[0])&&LV.includes(l[1]))return l[0]+LL[l[1]];if(LV.includes(l[0])&&!LV.includes(l[1]))return l+l[1]}
+ return w});
+const tts=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(laut(t));u.lang='de-DE';u.rate=.8;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+/* Eigene Aufnahmen der Lehrerin (Ordner Laute) – Silben und Laute kommen von dort, ganze Wörter von der Sprachausgabe */
+const LAUTE='../Laute/',HAS=new Set('m n l s a e i o u ma me mi mo mu la le li lo lu sa se si so su na ne ni no nu an en in on un'.split(' ')),SND={};
+/* Vorlesen ist vorerst ausgeschaltet. Sobald die eigenen Aufnahmen da sind, hier true eintragen. */
+const VORLESEN=false;
+if(!VORLESEN)document.documentElement.classList.add('stumm');
+const say=t=>{if(!VORLESEN)return;const k=String(t).trim().toLowerCase();
+ if(HAS.has(k)){try{speechSynthesis.cancel()}catch(e){}for(const x of Object.values(SND)){try{x.pause()}catch(e){}}
+  const a=SND[k]||(SND[k]=new Audio(LAUTE+k+'.mp3'));try{a.currentTime=0;const p=a.play();if(p)p.catch(()=>tts(t))}catch(e){tts(t)}return}
+ tts(t)};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-say]');if(p)say(p.dataset.say)});
+
+const LOB=['Super!','Toll gemacht!','Klasse!','Prima!','Wal-tastisch!','Weiter so!'];
+let stars=0,lt;
+const lob=()=>{const l=$('#lob');$('#lobtxt').textContent=LOB[Math.floor(Math.random()*LOB.length)];l.classList.add('on');clearTimeout(lt);lt=setTimeout(()=>l.classList.remove('on'),1600)};
+const win=el=>{stars++;$('#stars').textContent=stars;el.classList.add('ok');lob()};
+const bad=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600)};
+
+
+const deck=$('#deck'),slides=[...deck.children];
+$('#dots').innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Folie ${i+1}">${i+1}</button>`).join('');
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth})};
+const cur=()=>Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));
+const mark=()=>{const c=cur();document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i===c))};
+deck.addEventListener('scroll',mark);mark();
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#prev').onclick=()=>go(cur()-1);$('#next').onclick=()=>go(cur()+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
+
+/* Folie 1 */
+const THINGS=['Wal','Wolke','Wurm','Wolf','Würfel','Wecker','Wurst','Wald'];
+$('#things').innerHTML=THINGS.map(w=>`<button class="thing" data-w="${w}" aria-label="${w}"><span class="e">${W[w][0]}</span><span class="t arc">${syl(W[w][1])}</span></button>`).join('');
+$('#things').onclick=e=>{const c=e.target.closest('.thing');if(!c)return;c.classList.add('open');say(c.dataset.w)};
+$('#all1').onclick=()=>document.querySelectorAll('.thing').forEach(c=>c.classList.add('open'));
+$('#solve1').onclick=()=>{$('#rev1').hidden=false;say('W wie Wal');lob()};
+
+/* Folie 3 */
+$('#replay').onclick=()=>{const a=$('#ani');a.classList.remove('play');void a.getBoundingClientRect();a.classList.add('play')};
+
+/* Folie 4 */
+const cv=$('#cv'),cx=cv.getContext('2d');let drawing=false;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
+  cx.lineWidth=Math.max(6,r.width/60);cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#2f6fc4'};
+new ResizeObserver(size).observe(cv);
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drawing=false));
+$('#clear').onclick=()=>cx.clearRect(0,0,cv.width,cv.height);
+
+/* Folie 5 */
+const GAME=['Wal','Maus','Wolke','Sofa','Wurm','Igel','Löwe','Apfel','Würfel','Auto','Schwein','Fisch','Wecker','Lama','Kiwi','Rose','Wolf','Eis'];
+let gq=mix(GAME),gi=0;const gw=()=>gq[gi%gq.length];
+$('#g-hear').onclick=()=>{if(VORLESEN)say(gw());else $('#g-emo').textContent=W[gw()][0]};
+if(!VORLESEN){$('#g-hear').textContent='Bild zeigen';$('#g-txt').innerHTML='Schaut euch das Bild an und sprecht das Wort laut und langsam. Wenn ihr ein <b>W</b> hört, macht ihr mit der Hand eine Welle. Kein W? Dann Hände in den Schoß!';$('#c-txt').textContent='Lest die Silben und Wörter gemeinsam.'}
+$('#g-show').onclick=()=>{const w=gw(),h=/w/i.test(w);$('#g-emo').textContent=W[w][0];
+  $('#g-ans').innerHTML=`<span class="arc">${syl(W[w][1])}</span> – ${h?'<span style="color:var(--ok)">ja, mit N!</span>':'<span style="color:var(--no)">kein N</span>'}`};
+$('#g-next').onclick=()=>{gi++;$('#g-emo').textContent='❓';$('#g-ans').innerHTML='&nbsp;';if(VORLESEN)say(gw())};
+
+/* Folie 6 */
+const CARPET=['Wa','We','Wi','Wo','Wu','wa','we','wi','wo','wu'];
+const WORDS=['Wal','Wa-le','Wol-le','Wie-se','Wein','wo','wie','was'];
+$('#carpet').innerHTML=CARPET.map(s=>`<button data-say="${s}">${s}</button>`).join('')+
+  `<div class="wide">${WORDS.map(w=>`<button class="arc" data-say="${w.replace(/-/g,'')}">${syl(w)}</button>`).join('')}</div>`;
+
+
+}
+</script>
+</body>
+</html>
