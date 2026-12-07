@@ -3,61 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buchstabe N – Klasse 1</title>
+<title>Das N · Einführung – Walklasse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, klar, fibelnah – für Kinderaugen und das Smartboard
-   IDEA: eine Fibelseite zum Anfassen: türkiser Kopf, hellblaue Bildkacheln, gelbe Schreibtabelle
-   PICTURE: großes Nn, das sich selbst schreibt; Bildkarten, die sprechen
-   COLOUR and TYPE: Türkis + Hellblau + Fibelgelb, Silben dunkel/hell; Andika (Leseschrift) + Fredoka
-   LAYOUT: Kopfband, zwei Reiter (Einführung / Üben), Folien quer, Übungen als nummerierte Aufgaben */
+@font-face{font-family:"Grundschrift";src:url(../../Walklasse/Grundschrift.ttf) format("truetype");font-display:swap}
 :root{color-scheme:light dark;
---bg:light-dark(#f4fbfc,#0d1a1e);--ink:light-dark(#163039,#e9f5f7);--card:light-dark(#fff,#152a30);
---teal:light-dark(#0f9ba6,#3cc3cd);--soft:light-dark(#d5eff2,#16383f);--yel:light-dark(#fff1a1,#4a4220);
---sd:light-dark(#17293a,#f2f7f9);--sl:light-dark(#3f93c4,#8fcdf0);--ok:#2b9a57;--no:#e0533f;--line:light-dark(#9fc9d0,#3a5b62)}
+--font:"Grundschrift",Andika,"Comic Sans MS",system-ui,sans-serif;
+--bg:light-dark(#e3f3fb,#0b2340);--ink:light-dark(#10305a,#e8f3fc);--soft:light-dark(#3b5878,#b6cde3);
+--card:light-dark(#fff,#13355c);--tint:light-dark(#d6ecf8,#16406b);--line:light-dark(#b9d9ec,#2a5585);
+--sea:#2f6fc4;--sea-dark:#1c4f9c;--yel:light-dark(#fff1a1,#4a4220);
+--sd:light-dark(#10305a,#f2f7f9);--sl:light-dark(#3f93c4,#8fcdf0);--ok:#2b9a57;--no:#e0533f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-h1,h2,h3{font-family:Fredoka,Andika,sans-serif;font-weight:600;line-height:1.1;margin:0}
-.top{background:linear-gradient(90deg,var(--soft),light-dark(#eaf8fa,#10282d));padding:14px max(4vw,14px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-.nn{font:700 clamp(52px,8vw,84px)/1 Andika,sans-serif;color:var(--teal);letter-spacing:4px}
-.top h1{font-size:clamp(22px,3vw,32px)}.top p{margin:2px 0 0;font-size:14px;opacity:.75}
-.tabs{display:flex;gap:8px;margin-left:auto;align-items:center;flex-wrap:wrap}
-a.tab{text-decoration:none;display:inline-flex;align-items:center}
-.tab{border:2px solid var(--teal);background:var(--card);border-radius:14px;padding:10px 18px;font:600 18px Fredoka,sans-serif;min-height:48px}
-.tab[aria-selected=true]{background:var(--teal);color:#fff}
-.stars{display:flex;align-items:center;gap:6px;font:600 20px Fredoka;padding:6px 12px;background:var(--yel);border-radius:14px;min-height:48px}
-.stars svg{width:26px;height:26px}
-main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--font);overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible{outline:4px solid #f5b83d;outline-offset:2px}
+h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
 [hidden]{display:none!important}
+
+/* Kopfband mit Wal */
+.top{background:linear-gradient(90deg,var(--tint),var(--bg));padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.wal{width:clamp(78px,11vw,120px);aspect-ratio:1;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(circle at 35% 30%,#fff 0 58%,#eaf6fd 78%,#cfe8f6);box-shadow:0 6px 16px #10305a22}
+.wal img{width:82%;height:auto;mix-blend-mode:multiply;margin-top:6%}
+.nn{font:700 clamp(50px,7.5vw,80px)/1 var(--font);color:var(--sea);letter-spacing:4px}
+.top h1{font-size:clamp(26px,3.6vw,38px)}.top p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.tabs{display:flex;gap:8px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.tab{border:2px solid var(--sea);background:var(--card);border-radius:14px;padding:8px 18px;font-weight:700;min-height:52px}
+.tab[aria-selected=true]{background:var(--sea);color:#fff}
+.stars{display:flex;align-items:center;gap:6px;font-weight:700;font-size:21px;padding:6px 14px;background:var(--yel);border-radius:14px;min-height:52px}
+.stars svg{width:26px;height:26px}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 60px}
+
+/* Wal-Lob */
+.lob{position:fixed;right:14px;bottom:14px;display:flex;align-items:flex-end;gap:8px;pointer-events:none;z-index:9;transform:translateY(140%);transition:transform .35s}
+.lob.on{transform:none}
+.lob .wal{width:96px}
+.lob .bubble{background:var(--card);border:3px solid var(--sea);border-radius:20px 20px 4px 20px;padding:10px 16px;font-weight:700;font-size:21px;max-width:230px}
+
 /* Silben */
 .w{white-space:nowrap}.s.d{color:var(--sd)}.s.l{color:var(--sl)}
 .arc .s{display:inline-block;border-bottom:2.5px solid var(--line);border-radius:0 0 50% 50%/0 0 12px 12px;padding:0 2px 5px;margin:0 1px}
-/* Deck */
+
+/* Folien */
 .deckbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
-.nav{width:52px;height:52px;border-radius:50%;border:2px solid var(--teal);background:var(--card);font-size:24px;line-height:1}
-.dots{display:flex;gap:6px;flex-wrap:wrap}.dots button{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:600 16px Fredoka}
-.dots button.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:24px;background:var(--card);box-shadow:0 6px 24px light-dark(#0f9ba622,#0006);scrollbar-width:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(18px,3.5vw,44px);min-height:min(78vh,640px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:center}
-.slide h2{font-size:clamp(30px,4.4vw,50px);color:var(--teal);margin-bottom:12px}
-.slide p,.slide li{font-size:clamp(18px,2vw,23px)}
+.nav{width:54px;height:54px;border-radius:50%;border:2px solid var(--sea);background:var(--card);font-size:26px;line-height:1}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots button{width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.dots button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:24px;background:var(--card);box-shadow:0 6px 24px #10305a1a;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(18px,3.5vw,44px);min-height:min(76vh,620px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:center}
+.slide h2{font-size:clamp(30px,4.4vw,48px);color:var(--sea);margin-bottom:12px}
+.slide p,.slide li{font-size:clamp(19px,2vw,24px)}
 .slide ol{padding-left:1.3em;margin:8px 0}
 .tip{background:var(--yel);border-radius:16px;padding:12px 16px;margin-top:12px}
-.tip b{font-family:Fredoka}
 .big{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px}
-.cover{width:clamp(110px,15vw,170px);aspect-ratio:3/4;border-radius:20px;border:0;background:var(--teal);color:#fff;font:600 54px Fredoka;display:grid;place-items:center;box-shadow:0 6px 0 light-dark(#0b7880,#0a5c62);transition:transform .25s}
-.cover.open{background:var(--soft);color:var(--ink);font-size:clamp(54px,7vw,84px);box-shadow:none}
-.cover small{display:block;font:700 clamp(20px,2.2vw,28px) Andika}
-.reveal{font:700 clamp(90px,14vw,170px)/1 Andika;color:var(--teal);text-align:center}
-.btn{border:0;background:var(--teal);color:#fff;border-radius:14px;padding:12px 20px;font:600 19px Fredoka;min-height:48px}
-.btn.ghost{background:var(--soft);color:var(--ink)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.cover{width:clamp(110px,15vw,170px);aspect-ratio:3/4;border-radius:20px;border:0;background:var(--sea);color:#fff;font-weight:700;font-size:54px;display:grid;place-items:center;box-shadow:0 6px 0 var(--sea-dark)}
+.cover.open{background:var(--tint);color:var(--ink);font-size:clamp(54px,7vw,84px);box-shadow:none}
+.cover small{display:block;font-weight:700;font-size:clamp(20px,2.2vw,28px)}
+.reveal{font-weight:700;font-size:clamp(90px,14vw,170px);line-height:1;color:var(--sea);text-align:center}
 .fig svg{width:100%;height:auto;display:block}
-.stroke{fill:none;stroke:var(--teal);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.stroke{fill:none;stroke:var(--sea);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .play .s1{animation:draw 2.4s .2s ease-in-out forwards}.play .s2{animation:draw 2s 2.8s ease-in-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .wave{fill:none;stroke:var(--sl);stroke-width:6;stroke-linecap:round;animation:pulse 1.6s infinite}
@@ -65,75 +71,78 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
 @keyframes pulse{0%,100%{opacity:.15}50%{opacity:1}}
 .pad{position:relative;aspect-ratio:2/1;background:var(--yel);border-radius:18px;touch-action:none}
 .pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
-.game{background:var(--soft);border-radius:22px;padding:20px;text-align:center}
+.game{background:var(--tint);border-radius:22px;padding:20px;text-align:center}
 .game .emo{font-size:clamp(80px,12vw,130px);line-height:1.1;min-height:1.1em}
-.game .ans{font:600 clamp(24px,3vw,34px) Fredoka;min-height:1.4em}
+.game .ans{font-weight:700;font-size:clamp(24px,3vw,34px);min-height:1.4em}
 .carpet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .carpet button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;font-size:clamp(22px,2.8vw,32px);min-height:56px}
 .carpet .wide{grid-column:span 5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .carpet .wide button{padding:8px 16px}
-/* Übungen */
-.task{background:var(--card);border-radius:22px;padding:clamp(16px,2.5vw,28px);margin-bottom:22px;box-shadow:0 4px 18px light-dark(#0f9ba615,#0005)}
+
+/* Aufgaben */
+.task{background:var(--card);border-radius:22px;padding:clamp(16px,2.5vw,28px);margin-bottom:22px;box-shadow:0 4px 18px #10305a14}
 .thead{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
-.num{width:44px;height:44px;border-radius:10px;background:var(--teal);color:#fff;font:600 24px Fredoka;display:grid;place-items:center;flex:none}
-.thead h3{font-size:clamp(20px,2.4vw,26px)}.thead p{margin:2px 0 0;font-size:15px;opacity:.8}
+.num{width:46px;height:46px;border-radius:12px;background:var(--sea);color:#fff;font-weight:700;font-size:25px;display:grid;place-items:center;flex:none}
+.thead h3{font-size:clamp(21px,2.4vw,27px)}.thead p{margin:2px 0 0;font-size:16px;color:var(--soft)}
 .thead .btn{margin-left:auto;font-size:16px;padding:8px 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.card{background:var(--soft);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;border:3px solid transparent;transition:border-color .2s}
+.btn{border:0;background:var(--sea);color:#fff;border-radius:14px;padding:12px 20px;font-weight:700;min-height:52px}
+.btn.ghost{background:var(--tint);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--tint);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;border:3px solid transparent}
 .card.ok{border-color:var(--ok)}
-.pic{border:0;background:var(--card);border-radius:14px;width:100%;aspect-ratio:4/3;font-size:58px;display:grid;place-items:center;position:relative}
-.pic::after{content:"";position:absolute;right:6px;bottom:6px;width:20px;height:20px;background:var(--teal);border-radius:50%;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z' fill='black'/%3E%3C/svg%3E") center/16px no-repeat;opacity:.8}
+.pic{border:0;background:var(--card);border-radius:14px;width:100%;aspect-ratio:4/3;font-size:60px;display:grid;place-items:center;position:relative}
+.pic::after{content:"🔊";position:absolute;right:6px;bottom:4px;font-size:16px;opacity:.7}
 .pic.mute::after{display:none}
-.yn{display:flex;gap:8px;width:100%}.yn button,.pos button,.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:46px;font-size:18px}
-.pos{display:flex;width:100%;gap:0}.pos button{border-radius:0;font:700 26px Andika}.pos button:first-child{border-radius:12px 0 0 12px}.pos button:last-child{border-radius:0 12px 12px 0}
+.yn{display:flex;gap:8px;width:100%}.yn button,.pos button,.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:52px;font-size:20px}
+.pos{display:flex;width:100%}.pos button{border-radius:0;font-weight:700;font-size:26px}.pos button:first-child{border-radius:12px 0 0 12px}.pos button:last-child{border-radius:0 12px 12px 0}
 .pos button+button{border-left:0}
+.legend{display:flex;gap:16px;font-size:16px;flex-wrap:wrap;margin:-6px 0 12px}
+.opts{display:flex;flex-direction:column;gap:6px;width:100%}
+.opt{font-weight:700;font-size:22px;letter-spacing:4px}
+.v{display:inline-block;border-bottom:2.5px solid var(--line);border-radius:0 0 50% 50%/0 0 12px 12px;padding:0 6px 4px;margin:0 2px;color:var(--sl)}
 .sel{background:var(--ok)!important;color:#fff;border-color:var(--ok)!important}
 .no{animation:shake .4s}.no:not(.card){background:light-dark(#fde3df,#5a2620)!important}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.legend{display:flex;gap:16px;font-size:15px;flex-wrap:wrap;margin:-6px 0 12px}
-.opts{display:flex;flex-direction:column;gap:6px;width:100%}
-.opt{font:700 22px Andika;letter-spacing:4px}
-.v{display:inline-block;border-bottom:2.5px solid var(--line);border-radius:0 0 50% 50%/0 0 12px 12px;padding:0 6px 4px;margin:0 2px;color:var(--sl)}
 .build{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:center}
 .slots{display:flex;gap:6px;min-height:68px;flex-wrap:wrap;font-size:clamp(30px,4vw,44px)}
 .slot{min-width:80px;border-bottom:3px dashed var(--line);text-align:center;padding:0 6px}
 .sylb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.sylb button{border:2px solid var(--teal);background:var(--card);border-radius:14px;padding:6px 20px;font:700 30px Andika;min-height:56px}
+.sylb button{border:2px solid var(--sea);background:var(--card);border-radius:14px;padding:6px 20px;font-weight:700;font-size:30px;min-height:56px}
 .sylb button:disabled{opacity:.25}
 .prog{display:flex;gap:6px;margin-top:12px}.prog i{width:14px;height:14px;border-radius:50%;background:var(--line)}.prog i.on{background:var(--ok)}
 .read{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.rcard{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:10px;border:3px solid transparent}
+.rcard{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;background:var(--tint);border-radius:18px;padding:10px;border:3px solid transparent}
 .rcard.ok{border-color:var(--ok)}.rcard .pic{font-size:52px;aspect-ratio:1}
-.sent{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;font-size:21px;padding:4px 0;min-height:46px}
+.sent{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;font-size:21px;padding:4px 0;min-height:48px}
 .sent .box{width:32px;height:32px;border:2.5px solid var(--line);border-radius:8px;flex:none;display:grid;place-items:center;font-weight:700;background:var(--card)}
 .sent.sel{background:none!important;color:inherit}.sent.sel .box{background:var(--ok);border-color:var(--ok);color:#fff}
 .sent.no{background:none!important}.sent.no .box{border-color:var(--no)}
 .hunt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:640px}
-.hunt button{aspect-ratio:1;border:2px solid var(--line);background:var(--card);border-radius:12px;font:700 clamp(22px,4vw,34px) Andika}
-.count{font:600 20px Fredoka;margin-left:6px}
-.done{font:600 22px Fredoka;color:var(--ok);margin-top:12px;min-height:1.4em}
-.qrbox{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--soft);border-radius:24px;padding:clamp(14px,2.5vw,26px)}
+.hunt button{aspect-ratio:1;border:2px solid var(--line);background:var(--card);border-radius:12px;font-weight:700;font-size:clamp(22px,4vw,34px)}
+.count{font-weight:700;margin-left:6px}
+.done{font-weight:700;font-size:22px;color:var(--ok);margin-top:12px;min-height:1.4em}
+.foot{font-size:14px;color:var(--soft);text-align:center;margin-top:10px}
+details{margin-top:30px;background:var(--card);border-radius:18px;padding:14px 20px;font-size:17px}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.qrbox{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--tint);border-radius:24px;padding:clamp(14px,2.5vw,26px)}
 .qr{width:min(340px,70vw,52vh);height:auto;border-radius:12px;display:block}
-.qrbox span{font:600 clamp(20px,2.4vw,26px) Fredoka,sans-serif}
-.foot{font-size:13px;opacity:.65;text-align:center;margin-top:10px}
-@media(max-width:760px){.slide{grid-template-columns:minmax(0,1fr)}.build{grid-template-columns:minmax(0,1fr)}.tabs{margin-left:0}}
+.qrbox span{font-weight:700;font-size:clamp(20px,2.4vw,26px)}
+.stumm .pic::after,.stumm .vl{display:none!important}
+@media(max-width:760px){.slide{grid-template-columns:minmax(0,1fr)}.build{grid-template-columns:minmax(0,1fr)}.tabs{margin-left:0}.lob .bubble{font-size:18px}}
 @media(max-width:600px){.hunt{grid-template-columns:repeat(6,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stroke{stroke-dashoffset:0}.deck{scroll-behavior:auto}}
-.stumm .spk,.stumm #hear{display:none!important}
-.stumm .vl{display:none}
 </style>
 </head>
 <body>
 <header class="top">
-   <div class="nn">Nn</div>
-  <div><h1>Der Buchstabe N</h1><p>Einführung für Klasse 1 · passend zu den Fibelseiten Nn</p></div>
-  
-  <nav class="tabs"><a class="tab" href="uebung.html">Zu den Übungen →</a></nav>
+  <div class="wal"><img src="../../Walklasse/wal.jpg" alt="Unser Klassentier, der Wal"></div>
+  <div class="nn">Nn</div>
+  <div><h1>Der Buchstabe N</h1><p>Einführung zu den Fibelseiten Nn · Walklasse</p></div>
+  <nav class="tabs"><a class="tab" href="uebung.html" style="color:var(--sea);text-decoration:none;display:inline-flex;align-items:center">Zu den Übungen →</a></nav>
 </header>
 
 <main>
-<!-- ========== EINFÜHRUNG ========== -->
 <section id="v-einfuehrung">
   <div class="deckbar">
     <button class="nav" id="prev" aria-label="Vorherige Folie">‹</button>
@@ -141,7 +150,6 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
     <button class="nav" id="next" aria-label="Nächste Folie">›</button>
   </div>
   <div class="deck" id="deck">
-    <!-- 1 -->
     <div class="slide">
       <div>
         <h2>Hör genau hin!</h2>
@@ -155,7 +163,6 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
         <div class="reveal" id="rev1" hidden>N n</div>
       </div>
     </div>
-    <!-- 2 -->
     <div class="slide">
       <div>
         <h2>So klingt das N</h2>
@@ -165,64 +172,58 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
           <li>Die Luft kommt aus der <b>Nase</b>: nnnnnn …</li>
         </ol>
         <div class="tip"><b>Forscher-Auftrag:</b> Haltet euch die Nase zu und sagt „nnnn“. Was passiert? – Es geht nicht! Das N braucht die Nase.</div>
-        <div class="tip" style="background:var(--soft)"><b>Lautgebärde:</b> Tippt beim N mit dem Zeigefinger an die Nase.</div>
+        <div class="tip" style="background:var(--tint)"><b>Lautgebärde:</b> Tippt beim N mit dem Zeigefinger an die Nase.</div>
       </div>
       <div class="fig">
         <svg viewBox="0 0 400 300" aria-label="Nase mit Schallwellen">
-          <circle cx="150" cy="150" r="118" fill="var(--soft)"/>
+          <circle cx="150" cy="150" r="118" fill="var(--tint)"/>
           <text x="150" y="190" font-size="140" text-anchor="middle">👃</text>
           <path class="wave" d="M268 110 Q290 150 268 190"/>
           <path class="wave" d="M298 90 Q330 150 298 210"/>
           <path class="wave" d="M328 70 Q370 150 328 230"/>
-          <text x="150" y="292" text-anchor="middle" font-family="Andika" font-weight="700" font-size="34" fill="var(--teal)">nnnnnnn</text>
+          <text x="150" y="292" text-anchor="middle" font-family="Grundschrift,Andika" font-weight="700" font-size="34" fill="var(--sea)">nnnnnnn</text>
         </svg>
       </div>
     </div>
-    <!-- 3 -->
     <div class="slide">
       <div>
         <h2>So sieht das N aus</h2>
-        <p><b>Großes N:</b> oben anfangen – runter – wieder hoch – schräg runter – hoch.</p>
-        <p><b>Kleines n:</b> runter – ein Stück zurück hoch – Bogen – runter – kleiner Schwung nach rechts.</p>
+        <p><b>Großes N:</b> hoch – schräg runter – wieder hoch.</p>
+        <p><b>Kleines n:</b> runter – ein Stück zurück hoch – Bogen – runter – kleiner Schwung.</p>
         <div class="row"><button class="btn" id="replay">Nochmal zeigen</button></div>
         <div class="tip"><b>Suchauftrag:</b> Wo findet ihr ein N im Klassenzimmer? An der Tür, auf Namensschildern, in Büchern …</div>
       </div>
       <div class="fig">
-        <svg viewBox="0 0 400 200" id="ani" class="play" aria-label="Schreibweise von N und n">
+        <svg viewBox="0 0 400 200" id="ani" class="play" aria-label="Schreibweise von N und n in Grundschrift">
           <rect x="0" y="0" width="400" height="200" rx="18" fill="var(--yel)"/>
-          <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="80" y2="80"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
-          <path d="M80 30 L80 130 L80 30 L160 130 L160 30" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-          <path d="M240 80 L240 130 L240 100 C240 86 252 80 270 80 C288 80 300 88 300 102 L300 120 C300 128 305 131 313 129" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-          <path class="stroke s1" pathLength="1" d="M80 30 L80 130 L80 30 L160 130 L160 30"/>
-          <path class="stroke s2" pathLength="1" d="M240 80 L240 130 L240 100 C240 86 252 80 270 80 C288 80 300 88 300 102 L300 120 C300 128 305 131 313 129"/>
-          <circle cx="80" cy="30" r="9" fill="var(--no)"/><circle cx="240" cy="80" r="9" fill="var(--no)"/>
+          <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="72" y2="72"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
+          <g fill="var(--line)" opacity=".8"><path d="M84.3 29.4H85.1Q88.8 29.4 93.4 38.8L100.5 48.5Q108.7 62.1 118.0 75.4Q126.4 88.8 130.8 94.5Q137.6 105.9 139.1 106.8Q139.9 107.0 139.8 106.0Q139.7 101.8 139.9 98.9L139.5 79.0L139.9 75.0L139.5 68.3Q139.5 66.3 139.9 63.8Q139.7 63.1 139.9 62.3L139.5 56.0L139.9 46.8Q139.7 45.3 139.8 44.3Q139.9 43.4 139.9 41.7L139.5 35.0Q139.1 32.8 139.5 31.7Q142.3 29.8 143.9 29.8Q148.6 29.8 148.6 41.7L147.9 53.6Q148.0 54.2 147.9 54.8L148.3 65.5V69.6Q148.6 73.8 148.4 75.4Q148.4 76.9 148.5 77.7Q148.6 78.5 148.6 80.1V96.1Q148.6 98.1 148.6 98.7Q148.6 99.4 148.5 100.3Q148.4 101.2 149.5 126.8Q149.5 129.9 145.1 130.9L143.9 130.8Q140.2 128.5 138.3 123.1Q131.3 114.2 123.6 100.4Q116.1 90.1 103.8 69.9Q100.7 66.5 91.4 51.2L91.1 50.7Q89.5 50.4 89.5 52.3Q89.8 54.8 89.7 57.6Q89.5 60.4 89.5 62.0Q89.5 63.7 89.1 67.0Q89.0 69.8 89.1 72.3Q89.3 75.9 89.2 78.3Q89.1 80.6 89.8 97.0V102.5Q90.2 104.6 89.8 105.7Q89.5 106.8 89.5 110.9L89.8 115.9Q89.3 123.3 90.7 127.8Q90.7 130.5 85.5 131.5H85.1Q82.5 131.5 80.8 127.5L81.1 108.4L80.8 75.0L81.1 73.1L80.8 69.6V43.2L79.9 37.7Q79.9 29.4 84.3 29.4Z"/><path d="M226.3 72.8H229.8Q231.3 72.8 233.3 75.2L232.9 79.0V82.5Q233.1 84.8 234.1 84.8H234.5Q244.7 73.9 254.2 73.9Q256.8 73.7 259.1 73.8Q266.8 74.7 269.6 80.3Q271.8 83.5 272.3 97.5V114.2Q273.7 121.1 278.5 121.1Q280.6 121.1 287.1 118.0Q288.4 117.0 289.4 117.7Q289.9 118.7 289.9 119.8Q289.9 120.8 289.4 121.9Q289.0 122.4 287.3 124.2Q281.2 129.6 278.5 129.6Q271.8 129.6 266.8 123.0Q265.2 120.1 264.6 115.8Q264.2 112.9 264.6 109.2V95.2Q264.6 78.5 259.9 78.5H256.5Q251.6 78.5 244.9 85.2Q234.8 90.4 234.8 121.9V128.5L231.8 129.6H228.7Q225.9 129.6 225.9 125.0L226.3 124.5V124.2L225.9 123.9L226.3 119.2V114.5L225.2 79.0V73.9Z"/></g>
+          <path class="stroke s1" pathLength="1" d="M85 130 L85 33 L142 121 L144 32"/>
+          <path class="stroke s2" pathLength="1" d="M230 75 L230 128 L230 92 C238 81 248 76 257 76 C266 77 268 86 268 96 L268 114 C269 123 274 126 279 125 C283 124 286 122 288 119"/>
+          <circle cx="85" cy="130" r="8" fill="var(--no)"/><circle cx="230" cy="75" r="8" fill="var(--no)"/>
         </svg>
       </div>
     </div>
-    <!-- 4 -->
     <div class="slide">
       <div>
         <h2>Jetzt schreibst du!</h2>
         <ol>
           <li>Schreibt das N groß in die Luft.</li>
           <li>Schreibt es eurem Nachbarkind auf den Rücken.</li>
-          <li>Spurt es hier mit dem Finger nach. Startet immer am roten Punkt.</li>
+          <li>Spurt es hier mit dem Finger nach.</li>
         </ol>
         <div class="row"><button class="btn" id="clear">Löschen</button></div>
       </div>
       <div class="pad">
-        <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-          <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="80" y2="80"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
-          <g fill="none" stroke="var(--sl)" stroke-width="6" stroke-dasharray="4 10" stroke-linecap="round" opacity=".7">
-            <path d="M70 30 L70 130 L70 30 L150 130 L150 30"/>
-            <path d="M230 80 L230 130 L230 100 C230 86 242 80 260 80 C278 80 290 88 290 102 L290 120 C290 128 295 131 303 129"/>
-          </g>
-          <circle cx="70" cy="30" r="8" fill="var(--no)"/><circle cx="230" cy="80" r="8" fill="var(--no)"/>
+        <svg viewBox="0 0 400 200" aria-hidden="true">
+          <g stroke="var(--line)" stroke-width="2"><line x1="10" x2="390" y1="30" y2="30"/><line x1="10" x2="390" y1="72" y2="72"/><line x1="10" x2="390" y1="130" y2="130" stroke-width="3"/><line x1="10" x2="390" y1="170" y2="170"/></g>
+          <g fill="var(--sl)" opacity=".3"><path d="M84.3 29.4H85.1Q88.8 29.4 93.4 38.8L100.5 48.5Q108.7 62.1 118.0 75.4Q126.4 88.8 130.8 94.5Q137.6 105.9 139.1 106.8Q139.9 107.0 139.8 106.0Q139.7 101.8 139.9 98.9L139.5 79.0L139.9 75.0L139.5 68.3Q139.5 66.3 139.9 63.8Q139.7 63.1 139.9 62.3L139.5 56.0L139.9 46.8Q139.7 45.3 139.8 44.3Q139.9 43.4 139.9 41.7L139.5 35.0Q139.1 32.8 139.5 31.7Q142.3 29.8 143.9 29.8Q148.6 29.8 148.6 41.7L147.9 53.6Q148.0 54.2 147.9 54.8L148.3 65.5V69.6Q148.6 73.8 148.4 75.4Q148.4 76.9 148.5 77.7Q148.6 78.5 148.6 80.1V96.1Q148.6 98.1 148.6 98.7Q148.6 99.4 148.5 100.3Q148.4 101.2 149.5 126.8Q149.5 129.9 145.1 130.9L143.9 130.8Q140.2 128.5 138.3 123.1Q131.3 114.2 123.6 100.4Q116.1 90.1 103.8 69.9Q100.7 66.5 91.4 51.2L91.1 50.7Q89.5 50.4 89.5 52.3Q89.8 54.8 89.7 57.6Q89.5 60.4 89.5 62.0Q89.5 63.7 89.1 67.0Q89.0 69.8 89.1 72.3Q89.3 75.9 89.2 78.3Q89.1 80.6 89.8 97.0V102.5Q90.2 104.6 89.8 105.7Q89.5 106.8 89.5 110.9L89.8 115.9Q89.3 123.3 90.7 127.8Q90.7 130.5 85.5 131.5H85.1Q82.5 131.5 80.8 127.5L81.1 108.4L80.8 75.0L81.1 73.1L80.8 69.6V43.2L79.9 37.7Q79.9 29.4 84.3 29.4Z"/><path d="M226.3 72.8H229.8Q231.3 72.8 233.3 75.2L232.9 79.0V82.5Q233.1 84.8 234.1 84.8H234.5Q244.7 73.9 254.2 73.9Q256.8 73.7 259.1 73.8Q266.8 74.7 269.6 80.3Q271.8 83.5 272.3 97.5V114.2Q273.7 121.1 278.5 121.1Q280.6 121.1 287.1 118.0Q288.4 117.0 289.4 117.7Q289.9 118.7 289.9 119.8Q289.9 120.8 289.4 121.9Q289.0 122.4 287.3 124.2Q281.2 129.6 278.5 129.6Q271.8 129.6 266.8 123.0Q265.2 120.1 264.6 115.8Q264.2 112.9 264.6 109.2V95.2Q264.6 78.5 259.9 78.5H256.5Q251.6 78.5 244.9 85.2Q234.8 90.4 234.8 121.9V128.5L231.8 129.6H228.7Q225.9 129.6 225.9 125.0L226.3 124.5V124.2L225.9 123.9L226.3 119.2V114.5L225.2 79.0V73.9Z"/></g>
+          <g fill="none" stroke="var(--sl)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"><path d="M85 130 L85 33 L142 121 L144 32"/><path d="M230 75 L230 128 L230 92 C238 81 248 76 257 76 C266 77 268 86 268 96 L268 114 C269 123 274 126 279 125 C283 124 286 122 288 119"/></g>
+          <circle cx="85" cy="130" r="7" fill="var(--no)"/><circle cx="230" cy="75" r="7" fill="var(--no)"/>
         </svg>
         <canvas id="cv" aria-label="Schreibfläche"></canvas>
       </div>
     </div>
-    <!-- 5 -->
     <div class="slide">
       <div>
         <h2>Das Nasen-Spiel</h2>
@@ -238,7 +239,6 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
         <div class="ans" id="g-ans">&nbsp;</div>
       </div>
     </div>
-    <!-- 6 -->
     <div class="slide">
       <div>
         <h2>Wir lesen mit N</h2>
@@ -247,7 +247,6 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
       </div>
       <div class="carpet" id="carpet"></div>
     </div>
-    <!-- 7 -->
     <div class="slide">
       <div>
         <h2>Jetzt übst du!</h2>
@@ -258,10 +257,20 @@ main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 50px}
       <div class="qrbox"><svg class="qr" viewBox="0 0 49 49" role="img" aria-label="QR-Code zu den Übungen zum N" shape-rendering="crispEdges"><rect width="49" height="49" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM41 4h1v1h-1zM42 4h1v1h-1zM43 4h1v1h-1zM44 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM29 6h1v1h-1zM31 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM41 6h1v1h-1zM42 6h1v1h-1zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM34 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM41 7h1v1h-1zM42 7h1v1h-1zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM35 8h1v1h-1zM36 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM41 8h1v1h-1zM42 8h1v1h-1zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM36 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM41 10h1v1h-1zM42 10h1v1h-1zM43 10h1v1h-1zM44 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM35 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM38 12h1v1h-1zM39 12h1v1h-1zM40 12h1v1h-1zM41 12h1v1h-1zM42 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM38 13h1v1h-1zM39 13h1v1h-1zM40 13h1v1h-1zM42 13h1v1h-1zM43 13h1v1h-1zM44 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM20 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM34 14h1v1h-1zM36 14h1v1h-1zM37 14h1v1h-1zM39 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM40 15h1v1h-1zM41 15h1v1h-1zM43 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM37 16h1v1h-1zM39 16h1v1h-1zM41 16h1v1h-1zM42 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM36 17h1v1h-1zM39 17h1v1h-1zM40 17h1v1h-1zM41 17h1v1h-1zM43 17h1v1h-1zM44 17h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM37 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM41 18h1v1h-1zM6 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM38 19h1v1h-1zM39 19h1v1h-1zM40 19h1v1h-1zM41 19h1v1h-1zM44 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM33 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM37 20h1v1h-1zM39 20h1v1h-1zM42 20h1v1h-1zM43 20h1v1h-1zM44 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM38 21h1v1h-1zM39 21h1v1h-1zM40 21h1v1h-1zM41 21h1v1h-1zM42 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM37 22h1v1h-1zM40 22h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM37 23h1v1h-1zM38 23h1v1h-1zM40 23h1v1h-1zM41 23h1v1h-1zM44 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM40 24h1v1h-1zM42 24h1v1h-1zM44 24h1v1h-1zM4 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM38 25h1v1h-1zM39 25h1v1h-1zM41 25h1v1h-1zM42 25h1v1h-1zM43 25h1v1h-1zM44 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM41 26h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM39 27h1v1h-1zM41 27h1v1h-1zM44 27h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM39 28h1v1h-1zM42 28h1v1h-1zM43 28h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM37 29h1v1h-1zM38 29h1v1h-1zM39 29h1v1h-1zM40 29h1v1h-1zM41 29h1v1h-1zM44 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM36 30h1v1h-1zM38 30h1v1h-1zM39 30h1v1h-1zM6 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM31 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM37 31h1v1h-1zM38 31h1v1h-1zM40 31h1v1h-1zM41 31h1v1h-1zM43 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM27 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM38 32h1v1h-1zM41 32h1v1h-1zM42 32h1v1h-1zM43 32h1v1h-1zM44 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM9 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM37 33h1v1h-1zM39 33h1v1h-1zM40 33h1v1h-1zM41 33h1v1h-1zM42 33h1v1h-1zM43 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM30 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM37 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM42 34h1v1h-1zM4 35h1v1h-1zM8 35h1v1h-1zM14 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM37 35h1v1h-1zM38 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM41 35h1v1h-1zM43 35h1v1h-1zM4 36h1v1h-1zM7 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM14 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM36 36h1v1h-1zM37 36h1v1h-1zM38 36h1v1h-1zM39 36h1v1h-1zM40 36h1v1h-1zM41 36h1v1h-1zM42 36h1v1h-1zM43 36h1v1h-1zM12 37h1v1h-1zM15 37h1v1h-1zM17 37h1v1h-1zM21 37h1v1h-1zM22 37h1v1h-1zM23 37h1v1h-1zM24 37h1v1h-1zM25 37h1v1h-1zM29 37h1v1h-1zM32 37h1v1h-1zM36 37h1v1h-1zM40 37h1v1h-1zM43 37h1v1h-1zM44 37h1v1h-1zM4 38h1v1h-1zM5 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM9 38h1v1h-1zM10 38h1v1h-1zM14 38h1v1h-1zM15 38h1v1h-1zM21 38h1v1h-1zM25 38h1v1h-1zM29 38h1v1h-1zM30 38h1v1h-1zM31 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM36 38h1v1h-1zM38 38h1v1h-1zM40 38h1v1h-1zM41 38h1v1h-1zM43 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM13 39h1v1h-1zM14 39h1v1h-1zM15 39h1v1h-1zM16 39h1v1h-1zM17 39h1v1h-1zM19 39h1v1h-1zM20 39h1v1h-1zM21 39h1v1h-1zM22 39h1v1h-1zM23 39h1v1h-1zM25 39h1v1h-1zM26 39h1v1h-1zM29 39h1v1h-1zM35 39h1v1h-1zM36 39h1v1h-1zM40 39h1v1h-1zM41 39h1v1h-1zM44 39h1v1h-1zM4 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM13 40h1v1h-1zM15 40h1v1h-1zM17 40h1v1h-1zM18 40h1v1h-1zM24 40h1v1h-1zM25 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM30 40h1v1h-1zM31 40h1v1h-1zM34 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1zM41 40h1v1h-1zM42 40h1v1h-1zM44 40h1v1h-1zM4 41h1v1h-1zM6 41h1v1h-1zM7 41h1v1h-1zM8 41h1v1h-1zM10 41h1v1h-1zM12 41h1v1h-1zM15 41h1v1h-1zM16 41h1v1h-1zM17 41h1v1h-1zM18 41h1v1h-1zM20 41h1v1h-1zM21 41h1v1h-1zM22 41h1v1h-1zM23 41h1v1h-1zM26 41h1v1h-1zM27 41h1v1h-1zM31 41h1v1h-1zM32 41h1v1h-1zM33 41h1v1h-1zM35 41h1v1h-1zM36 41h1v1h-1zM37 41h1v1h-1zM39 41h1v1h-1zM41 41h1v1h-1zM42 41h1v1h-1zM4 42h1v1h-1zM6 42h1v1h-1zM7 42h1v1h-1zM8 42h1v1h-1zM10 42h1v1h-1zM12 42h1v1h-1zM13 42h1v1h-1zM14 42h1v1h-1zM15 42h1v1h-1zM16 42h1v1h-1zM18 42h1v1h-1zM19 42h1v1h-1zM25 42h1v1h-1zM30 42h1v1h-1zM31 42h1v1h-1zM32 42h1v1h-1zM33 42h1v1h-1zM35 42h1v1h-1zM36 42h1v1h-1zM37 42h1v1h-1zM38 42h1v1h-1zM39 42h1v1h-1zM40 42h1v1h-1zM4 43h1v1h-1zM10 43h1v1h-1zM13 43h1v1h-1zM16 43h1v1h-1zM17 43h1v1h-1zM18 43h1v1h-1zM20 43h1v1h-1zM25 43h1v1h-1zM27 43h1v1h-1zM28 43h1v1h-1zM32 43h1v1h-1zM34 43h1v1h-1zM36 43h1v1h-1zM37 43h1v1h-1zM40 43h1v1h-1zM43 43h1v1h-1zM4 44h1v1h-1zM5 44h1v1h-1zM6 44h1v1h-1zM7 44h1v1h-1zM8 44h1v1h-1zM9 44h1v1h-1zM10 44h1v1h-1zM12 44h1v1h-1zM13 44h1v1h-1zM15 44h1v1h-1zM16 44h1v1h-1zM17 44h1v1h-1zM18 44h1v1h-1zM19 44h1v1h-1zM20 44h1v1h-1zM22 44h1v1h-1zM24 44h1v1h-1zM26 44h1v1h-1zM28 44h1v1h-1zM29 44h1v1h-1zM33 44h1v1h-1zM35 44h1v1h-1zM37 44h1v1h-1zM38 44h1v1h-1zM39 44h1v1h-1zM40 44h1v1h-1z" fill="#163039"/></svg><span>Übungen zum N</span></div>
     </div>
   </div>
-  <p class="foot">Tipp fürs Smartboard: Mit den Pfeiltasten blättern.<span class="vl"> Bilder mit Lautsprecher-Punkt werden vorgelesen (Sprachausgabe des Browsers).</span></p>
+  <p class="foot">Am Smartboard mit den Pfeiltasten blättern.<span class="vl"> Bilder mit 🔊 werden vorgelesen.</span></p>
 </section>
-  <div class="row" style="justify-content:center"><a class="btn" href="uebung.html" style="text-decoration:none;display:inline-flex;align-items:center">Weiter zu den Übungen →</a></div>
+
+<div class="row" style="justify-content:center"><a class="btn" href="uebung.html" style="text-decoration:none;display:inline-flex;align-items:center">Weiter zu den Übungen →</a></div>
+<details><summary>Für Lehrkräfte</summary>
+    <p><b>Ziel:</b> Die Kinder hören das N als Nasenlaut heraus, bestimmen seine Position im Wort, schreiben N und n und lesen erste Silben und Sätze mit N.</p>
+    <p><b>Ablauf:</b> Einführung gemeinsam am Smartboard (Folien 1–7), danach üben die Kinder am Tablet über den QR-Code oder auf der Seite mit den Lernspielen. Die Aufgaben steigen von Hören über Zuordnen bis Lesen an.</p>
+    <p><b>Ideen danach:</b> N-Sammelplakat mit Bildern, Nasen-Spiel mit eigenen Wörtern der Kinder, N in Knete oder mit Naturmaterial legen.</p>
+  </details>
+<p class="foot">Eigenes Begleitmaterial, kein Verlagsmaterial.<br>Schrift: Grundschrift © 2011 Grundschulverband e.V. und Wissenschaftliche Einrichtung der Laborschule Bielefeld.</p>
+
 </main>
+
+<div class="lob" id="lob" aria-live="polite"><div class="bubble" id="lobtxt">Super!</div><div class="wal"><img src="../../Walklasse/wal.jpg" alt=""></div></div>
 
 <script>
 {
@@ -274,6 +283,7 @@ Ballon:['🎈','Bal-lon'],Hahn:['🐓','Hahn'],Stein:['🪨','Stein'],Maus:['�
 Igel:['🦔','I-gel'],Auto:['🚗','Au-to'],Fisch:['🐟','Fisch'],Eis:['🍦','Eis'],Rose:['🌹','Ro-se']};
 const syl=t=>t.split(' ').map(w=>'<span class="w">'+w.split('-').map((s,i)=>`<span class="s ${i%2?'l':'d'}">${s}</span>`).join('')+'</span>').join(' ');
 const pic=(w,cls='')=>`<button class="pic ${cls}" data-say="${w}" aria-label="${w} anhören">${W[w][0]}</button>`;
+
 let voice=null;const pickVoice=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))||null}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 const LV='aeiouäöü',LL={a:'ah',e:'eh',i:'ie',o:'oh',u:'uh',ä:'äh',ö:'öh',ü:'üh'},LW=['an','in','un','am','im','um','es','ab','ob','zu','du','da','so','wo','ja','ei','au'];
@@ -292,12 +302,15 @@ const say=t=>{if(!VORLESEN)return;const k=String(t).trim().toLowerCase();
  if(HAS.has(k)){try{speechSynthesis.cancel()}catch(e){}for(const x of Object.values(SND)){try{x.pause()}catch(e){}}
   const a=SND[k]||(SND[k]=new Audio(LAUTE+k+'.mp3'));try{a.currentTime=0;const p=a.play();if(p)p.catch(()=>tts(t))}catch(e){tts(t)}return}
  tts(t)};
-let stars=0;
-const win=el=>{stars++;$('#stars').textContent=stars;el.classList.add('ok')};
-const bad=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600)};
 document.addEventListener('click',e=>{const p=e.target.closest('[data-say]');if(p)say(p.dataset.say)});
 
-/* Deck */
+const LOB=['Super!','Toll gemacht!','Klasse!','Prima!','Wal-tastisch!','Weiter so!'];
+let stars=0,lt;
+const lob=()=>{const l=$('#lob');$('#lobtxt').textContent=LOB[Math.floor(Math.random()*LOB.length)];l.classList.add('on');clearTimeout(lt);lt=setTimeout(()=>l.classList.remove('on'),1600)};
+const win=el=>{stars++;$('#stars').textContent=stars;el.classList.add('ok');lob()};
+const bad=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),600)};
+
+
 const deck=$('#deck'),slides=[...deck.children];
 $('#dots').innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Folie ${i+1}">${i+1}</button>`).join('');
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth})};
@@ -312,33 +325,32 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='A
 $('#covers').innerHTML=['Nase','Nuss','Nest'].map((w,i)=>`<button class="cover" data-w="${w}">${i+1}</button>`).join('');
 $('#covers').onclick=e=>{const c=e.target.closest('.cover');if(!c)return;const w=c.dataset.w;
   c.classList.add('open');c.innerHTML=`${W[w][0]}<small class="arc">${syl(W[w][1])}</small>`;say(w)};
-$('#solve1').onclick=()=>{$('#rev1').hidden=false;say('n');setTimeout(()=>say('wie Nase'),1600)};
+$('#solve1').onclick=()=>{$('#rev1').hidden=false;say('N wie Nase');lob()};
 
 /* Folie 3 */
 $('#replay').onclick=()=>{const a=$('#ani');a.classList.remove('play');void a.getBoundingClientRect();a.classList.add('play')};
 
-/* Folie 4 – Schreibfläche */
+/* Folie 4 */
 const cv=$('#cv'),cx=cv.getContext('2d');let drawing=false;
 const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
-  cx.lineWidth=Math.max(6,r.width/60);cx.lineCap=cx.lineJoin='round';cx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--no')||'#e0533f'};
-const ro=new ResizeObserver(size);ro.observe(cv);
+  cx.lineWidth=Math.max(6,r.width/60);cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#2f6fc4'};
+new ResizeObserver(size).observe(cv);
 const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()});
 cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()});
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drawing=false));
 $('#clear').onclick=()=>cx.clearRect(0,0,cv.width,cv.height);
 
-/* Folie 5 – Nasen-Spiel */
+/* Folie 5 */
 const GAME=['Nase','Maus','Sonne','Apfel','Nuss','Sofa','Delfin','Lama','Banane','Igel','Zahn','Auto','Ente','Fisch','Note','Eis','Panda','Rose'];
-let gq=mix(GAME),gi=0;
-const gw=()=>gq[gi%gq.length];
+let gq=mix(GAME),gi=0;const gw=()=>gq[gi%gq.length];
 $('#g-hear').onclick=()=>{if(VORLESEN)say(gw());else $('#g-emo').textContent=W[gw()][0]};
 if(!VORLESEN){$('#g-hear').textContent='Bild zeigen';$('#g-txt').innerHTML='Schaut euch das Bild an und sprecht das Wort laut und langsam. Wenn ihr ein <b>N</b> hört, tippt ihr euch an die Nase. Kein N? Dann Hände in den Schoß!';$('#c-txt').textContent='Lest die Silben und Wörter gemeinsam.'}
 $('#g-show').onclick=()=>{const w=gw(),h=/n/i.test(w);$('#g-emo').textContent=W[w][0];
   $('#g-ans').innerHTML=`<span class="arc">${syl(W[w][1])}</span> – ${h?'<span style="color:var(--ok)">ja, mit N!</span>':'<span style="color:var(--no)">kein N</span>'}`};
-$('#g-next').onclick=()=>{gi++;$('#g-emo').textContent='❓';$('#g-ans').innerHTML='&nbsp;';say(gw())};
+$('#g-next').onclick=()=>{gi++;$('#g-emo').textContent='❓';$('#g-ans').innerHTML='&nbsp;';if(VORLESEN)say(gw())};
 
-/* Folie 6 – Silbenteppich */
+/* Folie 6 */
 const CARPET=['Na','Ne','Ni','No','Nu','na','ne','ni','no','nu','an','en','in','on','un'];
 const WORDS=['Na-se','Ni-na','Nils','nun','in','A-na-nas','Me-lo-ne','Na-men','le-sen','ma-len'];
 $('#carpet').innerHTML=CARPET.map(s=>`<button data-say="${s}">${s}</button>`).join('')+

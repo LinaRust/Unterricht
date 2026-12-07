@@ -9,4 +9,6 @@ Interaktive Einführungen und Übungen zu den Buchstaben, passend zur Fibel „F
 | Lesen | Silben und Wörter lesen mit A, M, I, O, U, L, E, S, N (Silbenteppich mit Blitzlesen, Silben bauen, Welches Bild passt?, Wörter bauen) | `Lesen-Silben/index.html` |
 | Laute | Aufnahmeseite: Lehrerin spricht 34 Silben und Laute ein (m, n, l, s, a–u, ma … nu, an … un). Die Aufnahmen liegen als MP3 in `Laute/` und werden in der Leseübung und den N-Seiten statt der Computerstimme abgespielt. Fehlt eine Aufnahme, liest die Sprachausgabe. **Zurzeit ist das Vorlesen in allen Übungen ausgeschaltet** (`const VORLESEN=false` in Lesen-Silben/index.html, Buchstabe-N/index.html und Buchstabe-N/uebung.html). | `Laute/aufnehmen.html` |
 
+Die N-Seiten sind im Walklasse-Design: Klassenwal (`Walklasse/wal.jpg`), offizielle Grundschrift (`Walklasse/Grundschrift.ttf`, © Grundschulverband e.V. und Laborschule Bielefeld, nur nicht kommerziell) und Meeresblau. Die Buchstaben zum Nachspuren stammen aus der Grundschrift.
+
 Jede Seite ist eine einzelne HTML-Datei. Sie läuft im Browser, auch am Whiteboard oder auf Tablets. Einführung und Übung sind untereinander verlinkt.
